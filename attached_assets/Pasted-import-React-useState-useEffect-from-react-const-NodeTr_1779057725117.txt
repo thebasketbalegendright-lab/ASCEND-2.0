@@ -1,0 +1,184 @@
+import React, { useState, useEffect } from 'react';
+
+const NodeTrainingDrills = () => {
+  // 1. Manage state for expanding drills
+  const [expandedDrillId, setExpandedDrillId] = useState(null);
+  
+  // 2. Manage state for progression and the Level-Up celebration
+  const [progression, setProgression] = useState(10);
+  const [isLevelingUp, setIsLevelingUp] = useState(false);
+  const [currentTier, setCurrentTier] = useState("1 (Foundation Tier)");
+
+  // Mock data matching your Centura Dome setup
+  const [drills, setDrills] = useState([
+    { 
+      id: 1, 
+      name: "Footwork Fundamentals", 
+      xp: 120, 
+      completed: true,
+      subDrills: ["Ladder Shuffles (3 Sets)", "Cone Closeouts (4 Reps)", "Drop-Step Recovery"]
+    },
+    { 
+      id: 2, 
+      name: "Defensive Logic Drills", 
+      xp: 150, 
+      completed: false, // Set to false initially so user can interact and complete it
+      subDrills: ["Help-Side Rotation Positioning", "Pick & Roll Screen Navigation", "Anticipation Passing Lane Deflection"]
+    },
+    { 
+      id: 3, 
+      name: "Court Vision Training", 
+      xp: 180, 
+      completed: false,
+      subDrills: ["Peripheral Target Identification", "Fastbreak Outlet Mapping"]
+    },
+    { 
+      id: 4, 
+      name: "Ball Handling Basics", 
+      xp: 200, 
+      completed: false,
+      subDrills: ["Static Pocket Dribbles", "Pound-Cross Exchange"]
+    },
+  ]);
+
+  // Handle clicking a drill to reveal sub-drills
+  const handleDrillClick = (id) => {
+    setExpandedDrillId(expandedDrillId === id ? null : id);
+  };
+
+  // Simulate completing the Defensive Logic Drills to trigger the Level Up
+  const completeDefensiveDrill = (e) => {
+    e.stopPropagation(); // Prevents closing the accordion tab
+    
+    setDrills(drills.map(drill => drill.id === 2 ? { ...drill, completed: true } : drill));
+    
+    // Max out progression to trigger the Level Up sequence
+    setProgression(100);
+  };
+
+  // Listen for the progression hitting 100% to fire animation
+  useEffect(() => {
+    if (progression === 100) {
+      setIsLevelingUp(true);
+      const audioTimer = setTimeout(() => {
+        setCurrentTier("2 (Ascendant Specialist Tier)");
+        setIsLevelingUp(false);
+      }, 3000); // Animation runs for 3 seconds
+      return () => clearTimeout(audioTimer);
+    }
+  }, [progression]);
+
+  return (
+    <div className="relative bg-black text-[#00ffcc] font-mono p-6 rounded-3xl border border-[#00ffcc]/20 max-w-4xl mx-auto overflow-hidden shadow-[0_0_30px_rgba(0,255,204,0.05)]">
+      
+      {/* CSS ANIMATION STYLES (Injected directly for Replit ease) */}
+      <style>{`
+        @keyframes matrixPulse {
+          0% { transform: scale(0.95); opacity: 0.5; box-shadow: 0 0 0px #00ffcc; }
+          50% { opacity: 1; box-shadow: 0 0 40px #00ffcc; }
+          100% { transform: scale(1.05); opacity: 0; box-shadow: 0 0 0px #00ffcc; }
+        }
+        @keyframes scanline {
+          0% { transform: translateY(-100%); }
+          100% { transform: translateY(100%); }
+        }
+        .level-up-overlay {
+          position: absolute; inset: 0; background: rgba(0,0,0,0.9);
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          z-index: 50; animation: fadeIn 0.3s ease-in-out;
+        }
+        .pulse-ring { animation: matrixPulse 1.5s infinite ease-in-out; }
+      `}</style>
+
+      {/* LEVEL UP OVERLAY INTERFACE */}
+      {isLevelingUp && (
+        <div className="level-up-overlay border-2 border-[#00ffcc]">
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#00ffcc]/5 to-transparent pointer-events-none overflow-hidden">
+            <div className="w-full h-1 bg-[#00ffcc]/30 animate-[scanline_1.5s_infinite_linear]" />
+          </div>
+          <div className="relative mb-4">
+            <div className="absolute -inset-4 rounded-full border border-[#00ffcc] pulse-ring" />
+            <div className="bg-zinc-900 border-2 border-[#00ffcc] p-6 rounded-full text-4xl animate-bounce">
+              ⚡
+            </div>
+          </div>
+          <h1 className="text-4xl font-black italic tracking-tighter text-white uppercase animate-pulse">
+            NODE LEVEL UP
+          </h1>
+          <p className="text-[#00ffcc] text-xs font-bold tracking-[0.4em] mt-2 uppercase">
+            TIER EXPANSION SUCCESSFUL
+          </p>
+          <div className="mt-6 text-zinc-500 text-[10px] uppercase tracking-widest font-mono">
+            Updating Grid Identity Registry...
+          </div>
+        </div>
+      )}
+
+      {/* Header Info */}
+      <div className="flex justify-between items-start mb-6">
+        <div>
+          <h2 className="text-2xl font-black tracking-tight text-white uppercase">CENTURA DOME</h2>
+          <span className="text-[10px] bg-[#00ffcc]/10 text-[#00ffcc] border border-[#00ffcc]/30 px-2 py-0.5 rounded font-bold tracking-wider">
+            PRIMARY TRAINING FACILITY
+          </span>
+        </div>
+        <div className="text-right">
+          <span className="text-[10px] text-zinc-500 font-bold tracking-widest block">REGISTRY</span>
+          <span className="text-white font-bold text-xs">{currentTier}</span>
+        </div>
+      </div>
+
+      {/* Active Drills Accordion List */}
+      <div className="space-y-3 mb-8">
+        <h4 className="text-[11px] font-bold text-[#00ffcc] tracking-widest uppercase mb-2">&gt; SELECT ACTIVE DRILL NODES</h4>
+        
+        {drills.map((drill) => {
+          const isExpanded = expandedDrillId === drill.id;
+          return (
+            <div key={drill.id} className="border border-white/5 rounded-xl overflow-hidden bg-zinc-950">
+              
+              {/* Drill Row Header */}
+              <div 
+                onClick={() => handleDrillClick(drill.id)}
+                className={`flex justify-between items-center p-4 cursor-pointer transition-all hover:bg-zinc-900 ${
+                  drill.completed ? 'border-l-4 border-[#00ffcc] bg-[#041a15]/30' : 'border-l-4 border-transparent'
+                }`}
+              >
+                <div className="flex items-center space-x-3 text-xs font-bold">
+                  <span className={drill.completed ? 'text-[#00ffcc]' : 'text-zinc-600'}>
+                    {drill.completed ? '●' : '○'}
+                  </span>
+                  <span className={drill.completed ? 'text-white' : 'text-zinc-400'}>{drill.name}</span>
+                  {drill.id === 2 && !drill.completed && (
+                    <span className="text-[9px] bg-purple-500/20 text-purple-400 px-1.5 py-0.5 rounded border border-purple-500/30 font-normal animate-pulse">
+                      READY TO LOG
+                    </span>
+                  )}
+                </div>
+                
+                <div className="flex items-center space-x-4">
+                  <span className="text-xs font-mono font-bold text-zinc-500">+{drill.xp} AP</span>
+                  <span className="text-zinc-600 text-xs">{isExpanded ? '▲' : '▼'}</span>
+                </div>
+              </div>
+
+              {/* Drill Blueprint Dropdown Panel */}
+              {isExpanded && (
+                <div className="bg-black/60 p-4 border-t border-white/5 font-mono space-y-3 animate-fadeIn">
+                  <div className="text-[10px] text-[#00ffcc]/70 uppercase tracking-widest font-bold">
+                    &gt; REQUIRED DRILL ARCHITECTURE:
+                  </div>
+                  <ul className="space-y-2 text-xs text-zinc-400">
+                    {drill.subDrills.map((sub, idx) => (
+                      <li key={idx} className="flex items-center space-x-2 pl-2 border-l border-zinc-800">
+                        <span className="text-[#00ffcc]/40">[{idx + 1}]</span>
+                        <span>{sub}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Immediate execution sandbox trigger for the Defensive Drill */}
+                  {drill.id === 2 && !drill.completed && (
+                    <button 
+                      onClick={completeDefensiveDrill}
+                      className="w-full mt-2 py-2 bg-[#00ffcc]/10 hover:bg-[#00ffcc]/2

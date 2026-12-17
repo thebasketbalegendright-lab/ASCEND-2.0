@@ -1,0 +1,124 @@
+import React, { useState } from 'react';
+
+export default function UBAChallengeHub() {
+  const [challengeStatus, setChallengeStatus] = useState('idle'); // 'idle', 'sending', 'sent'
+  const [runStatus, setRunStatus] = useState('idle'); // 'idle', 'queueing', 'queued'
+  const [targetPlayer, setTargetPlayer] = useState('');
+
+  const handleSendChallenge = (e) => {
+    e.preventDefault();
+    if (!targetPlayer) return;
+    
+    setChallengeStatus('sending');
+    // Simulate network transmission to the UBA Grid
+    setTimeout(() => {
+      setChallengeStatus('sent');
+    }, 1500);
+  };
+
+  const handleJoinDomeRun = () => {
+    setRunStatus('queueing');
+    setTimeout(() => {
+      setRunStatus('queued');
+    }, 1500);
+  };
+
+  return (
+    <div className="space-y-4 max-w-md mx-auto px-4 font-mono text-white bg-black">
+      
+      {/* MODULE 1: ACTIVE 1V1 CHALLENGE INITIATOR */}
+      <div className="bg-zinc-950 rounded-2xl border border-white/5 p-4 shadow-lg">
+        <div className="flex justify-between items-center mb-3">
+          <div className="flex items-center space-x-2">
+            <span className="w-2 h-2 rounded-full bg-[#00ffcc] animate-pulse" />
+            <h3 className="text-xs font-black uppercase tracking-wider">1V1 CHALLENGE ENGINE</h3>
+          </div>
+          <span className="text-[9px] text-zinc-500 uppercase tracking-widest font-bold">MODE: GRID_MATCH</span>
+        </div>
+
+        {challengeStatus === 'sent' ? (
+          <div className="bg-emerald-950/20 border border-emerald-500/30 rounded-xl p-4 text-center animate-fadeIn">
+            <p className="text-[#00ffcc] text-xs font-black uppercase tracking-widest">&gt; CHALLENGE TRANSMITTED</p>
+            <p className="text-[10px] text-zinc-400 mt-1 uppercase">Awaiting target signature link...</p>
+            <button 
+              onClick={() => { setChallengeStatus('idle'); setTargetPlayer(''); }}
+              className="mt-3 text-[9px] text-zinc-500 underline uppercase tracking-wider hover:text-white"
+            >
+              Cancel Request
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSendChallenge} className="space-y-3">
+            <div className="relative">
+              <input 
+                type="text"
+                value={targetPlayer}
+                onChange={(e) => setTargetPlayer(e.target.value)}
+                disabled={challengeStatus === 'sending'}
+                placeholder="ENTER TARGET ASCENDER ID OR USERNAME"
+                className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-[11px] placeholder-zinc-600 text-white uppercase tracking-wider focus:outline-none focus:border-[#00ffcc]/40 transition-all"
+              />
+            </div>
+            
+            <button
+              type="submit"
+              disabled={!targetPlayer || challengeStatus === 'sending'}
+              className={`w-full py-2.5 rounded-xl font-black text-xs uppercase tracking-widest transition-all duration-300 ${
+                !targetPlayer 
+                  ? 'bg-zinc-900 text-zinc-600 cursor-not-allowed border border-white/5' 
+                  : 'bg-[#00ffcc] text-black shadow-[0_0_15px_rgba(0,255,204,0.2)] hover:opacity-90'
+              }`}
+            >
+              {challengeStatus === 'sending' ? 'TRANSMITTING CONTRACT...' : 'SEND 1V1 CHALLENGE'}
+            </button>
+          </form>
+        )}
+      </div>
+
+      {/* MODULE 2: LOCAL DOME RUN QUEUE INTERACTIVE */}
+      <div className="bg-zinc-950 rounded-2xl border border-white/5 p-4 shadow-lg">
+        <div className="flex justify-between items-center mb-3">
+          <div className="flex items-center space-x-2">
+            <span className={`w-2 h-2 rounded-full ${runStatus === 'queued' ? 'bg-purple-500 animate-ping' : 'bg-zinc-700'}`} />
+            <h3 className="text-xs font-black uppercase tracking-wider">LOCAL DOME RUNS</h3>
+          </div>
+          <span className="text-[9px] text-zinc-500 uppercase tracking-widest font-bold">NODE: CENTURA_DOME</span>
+        </div>
+
+        <div className="bg-black border border-white/5 rounded-xl p-3 flex items-center justify-between mb-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-zinc-300">Open Court Lobby</p>
+            <p className="text-[9px] text-zinc-500 uppercase mt-0.5">8 Hoopiers currently active in radius</p>
+          </div>
+          <div className="text-right">
+            <span className="text-[10px] font-mono font-black text-purple-400 bg-purple-950/30 border border-purple-500/20 px-2 py-0.5 rounded-md">
+              5v5 NEXT
+            </span>
+          </div>
+        </div>
+
+        {runStatus === 'queued' ? (
+          <div className="bg-purple-950/20 border border-purple-500/30 rounded-xl p-3 text-center animate-pulse">
+            <p className="text-purple-400 text-xs font-black uppercase tracking-widest">&gt; POSITION SECURED IN QUEUE</p>
+            <p className="text-[9px] text-zinc-400 mt-1 uppercase">Report to court area when node alerts your terminal</p>
+            <button 
+              onClick={() => setRunStatus('idle')}
+              className="mt-2 text-[9px] text-zinc-500 underline uppercase tracking-wider hover:text-white"
+            >
+              Leave Queue
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={handleJoinDomeRun}
+            disabled={runStatus === 'queueing'}
+            className="w-full py-2.5 bg-zinc-900 border border-white/10 hover:border-purple-500/40 text-zinc-300 hover:text-white rounded-xl font-black text-xs uppercase tracking-widest transition-all duration-300"
+          >
+            {runStatus === 'queueing' ? 'CONNECTING TO COURT MATRIX...' : 'CHECK IN TO DOME RUN'}
+          </button>
+        )}
+      </div>
+
+    </div>
+  );
+}

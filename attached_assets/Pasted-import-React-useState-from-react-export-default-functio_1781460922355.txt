@@ -1,0 +1,241 @@
+import React, { useState } from 'react';
+
+export default function UbaSignupList() {
+  // Roster state to hold requests locally during this alpha run
+  const [roster, setRoster] = useState([
+    { name: "Marcus T.", position: "PG", height: "6'2\"", id: "#ALPHA-01", status: "APPROVED" },
+    { name: "Jalen R.", position: "PF", height: "6'7\"", id: "#ALPHA-02", status: "PENDING" }
+  ]);
+
+  // Form input states
+  const [formData, setFormData] = useState({
+    name: '',
+    position: 'SG',
+    height: '',
+    contact: ''
+  });
+
+  const [submitted, setSubmitted] = useState(false);
+  const [showAdminRoster, setShowAdminRoster] = useState(false);
+
+  // Configuration for your live Replit/PWA network link
+  const secureNetworkLink = "https://upliftingbasketballassociation.replit.app"; 
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.height) {
+      alert("Please enter your Player Name and Height to request credentials.");
+      return;
+    }
+
+    const newPlayerRequest = {
+      name: formData.name.toUpperCase(),
+      position: formData.position,
+      height: formData.height,
+      id: `#PENDING-${Math.floor(1000 + Math.random() * 9000)}`,
+      status: "PENDING"
+    };
+
+    setRoster(prev => [...prev, newPlayerRequest]);
+    setSubmitted(true);
+    setFormData({ name: '', position: 'SG', height: '', contact: '' });
+  };
+
+  return (
+    <div className="w-full max-w-md mx-auto space-y-6 animate-fadeIn px-1">
+      
+      {/* HEADER HOOD INDICATOR */}
+      <div className="border border-zinc-900 bg-zinc-950 p-5 rounded-2xl relative overflow-hidden shadow-xl text-center space-y-2">
+        <div className="absolute top-0 right-0 px-2 py-0.5 bg-cyan-950 text-cyan-400 text-[7px] font-mono tracking-widest uppercase border-b border-l border-zinc-900">
+          SECURE PORTAL
+        </div>
+        <span className="text-xl animate-pulse block">🔑</span>
+        <h2 className="text-sm font-black tracking-widest text-white uppercase font-sans">
+          ALPHA RUN REGISTRATION
+        </h2>
+        <p className="text-[10px] text-zinc-500 font-mono max-w-xs mx-auto leading-relaxed">
+          Submit your athletic data sequence below to request credentials for the private testing network.
+        </p>
+      </div>
+
+      {/* ========================================== */}
+      {/* QUICK SCAN PASSPORT MODULE (QR CODE)       */}
+      {/* ========================================== */}
+      <div className="border border-zinc-900 bg-zinc-950 p-4 rounded-xl flex flex-col items-center justify-center text-center space-y-3 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.05)_0%,transparent_70%)] pointer-events-none" />
+        
+        <span className="text-[8px] font-mono text-cyan-400 font-black tracking-[0.2em] uppercase">
+          ⚡ INSTANT DEVICE PAIRING
+        </span>
+        
+        {/* HIGH-CONTRAST DIGITAL PASSPORT QR VECTOR */}
+        <div className="p-3 bg-white rounded-lg shadow-[0_0_20px_rgba(255,255,255,0.05)] border border-zinc-800 transition-transform hover:scale-105 duration-300">
+          <svg className="w-28 h-28" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {/* Position Detection Outer Top Left */}
+            <path d="M0 0h7v1H1v6H0V0zm1 1h5v5H1V1zm1 1h3v3H2V2z" fill="black"/>
+            {/* Position Detection Outer Top Right */}
+            <path d="M22 0h7v7h-1V1h-6V0zm1 1h5v5h-5V1zm1 1h3v3h-3V2z" fill="black"/>
+            {/* Position Detection Outer Bottom Left */}
+            <path d="M0 22h1v6h6v1H0v-7zm1 1h5v5H1v-5zm1 1h3v3H2v-3z" fill="black"/>
+            {/* Simulated Data Sequence Matrix Blocks */}
+            <path d="M4 9h1v1H4V9zm2 0h2v1H6V9zm3 0h1v2H9V9zm3 0h1v1h-1V9zm2 0h3v1h-3V9zm4 0h1v1h-1V9zm2 0h2v1h-2V9z" fill="black"/>
+            {/* Lower Sector Pseudo-Random Binary Matrix Layout */}
+            <path d="M9 13h2v1H9v-1zm4 0h1v3h-1v-3zm3 0h2v1h-2v-1zm4 0h1v1h-1v-1zm3 0h2v2h-2v-2zM9 16h1v2H9v-2zm2 1h1v1h-1v-1zm5-1h1v3h-1v-3zm5 0h2v1h-2v-1zm-7 3h2v1h-2v-1zm4 0h1v2h-1v-2zm3 1h2v1h-2v-1z" fill="black"/>
+            <path d="M14 20h2v1h-2v-1zm0 3h1v3h-1v-3zm4-1h3v1h-3v-1zm0 3h1v2h-1v-2zm4-2h1v1h-1v-1zm1 2h2v1h-2v-1z" fill="black"/>
+          </svg>
+        </div>
+
+        <div className="space-y-0.5">
+          <p className="text-[10px] text-white font-bold uppercase tracking-wide">
+            SCAN CODE TO ENTER
+          </p>
+          <p className="text-[8px] text-zinc-500 font-mono tracking-tight max-w-[200px] mx-auto">
+            Point your mobile camera at this display to instantly launch the secure configuration portal.
+          </p>
+        </div>
+      </div>
+
+      {/* SUCCESS BANNER */}
+      {submitted ? (
+        <div className="border border-emerald-500/30 bg-emerald-950/20 rounded-xl p-4 text-center space-y-3">
+          <p className="text-[10px] text-emerald-400 font-mono tracking-wide uppercase font-bold">
+            ✓ DATA TRANSMITTED SUCCESSFULLY
+          </p>
+          <p className="text-[9px] text-zinc-400 max-w-xs mx-auto">
+            Your player profile sequence is cached. Contact an administrator to unlock your device authorization link.
+          </p>
+          <button 
+            onClick={() => setSubmitted(false)}
+            className="text-[9px] text-cyan-400 underline uppercase tracking-wider font-mono hover:text-cyan-300 block mx-auto pt-1"
+          >
+            [ Register Another Player ]
+          </button>
+        </div>
+      ) : (
+        /* APPLICATION FORM */
+        <form onSubmit={handleSubmit} className="border border-zinc-900 bg-zinc-950/40 p-5 rounded-xl space-y-4">
+          
+          <div className="space-y-1.5">
+            <label className="text-[8px] font-mono text-zinc-500 tracking-widest font-bold uppercase block">
+              PLAYER NAME / HOOP HANDLE
+            </label>
+            <input 
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleInputChange}
+              placeholder="e.g., NICK"
+              className="w-full bg-zinc-950 border border-zinc-900 rounded-lg px-3 py-2 text-xs text-white uppercase tracking-wide focus:outline-none focus:border-cyan-500/50 transition-colors placeholder:text-zinc-700"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <label className="text-[8px] font-mono text-zinc-500 tracking-widest font-bold uppercase block">
+                PRIMARY POSITION
+              </label>
+              <select 
+                name="position"
+                value={formData.position}
+                onChange={handleInputChange}
+                className="w-full bg-zinc-950 border border-zinc-900 rounded-lg px-3 py-2 text-xs text-white tracking-wide focus:outline-none focus:border-cyan-500/50 transition-colors"
+              >
+                <option value="PG">PG (POINT GUARD)</option>
+                <option value="SG">SG (SHOOTING GUARD)</option>
+                <option value="SF">SF (SMALL FORWARD)</option>
+                <option value="PF">PF (POWER FORWARD)</option>
+                <option value="C">C (CENTER)</option>
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-[8px] font-mono text-zinc-500 tracking-widest font-bold uppercase block">
+                HEIGHT
+              </label>
+              <input 
+                type="text"
+                name="height"
+                value={formData.height}
+                onChange={handleInputChange}
+                placeholder="e.g., 6'4\""
+                className="w-full bg-zinc-950 border border-zinc-900 rounded-lg px-3 py-2 text-xs text-white tracking-wide focus:outline-none focus:border-cyan-500/50 transition-colors placeholder:text-zinc-700"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-[8px] font-mono text-zinc-500 tracking-widest font-bold uppercase block">
+              INSTAGRAM / SECURE CONTACT
+            </label>
+            <input 
+              type="text"
+              name="contact"
+              value={formData.contact}
+              onChange={handleInputChange}
+              placeholder="@handle or phone number"
+              className="w-full bg-zinc-950 border border-zinc-900 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500/50 transition-colors placeholder:text-zinc-700"
+            />
+          </div>
+
+          <button 
+            type="submit"
+            className="w-full bg-cyan-500 hover:bg-cyan-400 text-black text-[10px] font-black tracking-widest uppercase py-2.5 rounded-lg transition-all shadow-[0_0_10px_rgba(6,182,212,0.2)] active:scale-[0.98] mt-2"
+          >
+            [ REQUEST ALPHA ACCESS CREDENTIALS ]
+          </button>
+        </form>
+      )}
+
+      {/* ========================================== */}
+      {/* HIDDEN COHORT ROSTER PANELS (ADMIN BACKDOOR) */}
+      {/* ========================================== */}
+      <div className="pt-2">
+        <button 
+          type="button"
+          onClick={() => setShowAdminRoster(!showAdminRoster)}
+          className="text-[8px] font-mono text-zinc-700 tracking-widest hover:text-zinc-500 uppercase mx-auto block transition-colors"
+        >
+          {showAdminRoster ? '[ HIDE SECURE COHORT ]' : '[ VIEW SECURE COHORT ]'}
+        </button>
+
+        {showAdminRoster && (
+          <div className="mt-4 border border-zinc-900 bg-zinc-950 rounded-xl p-4 space-y-3 animate-slideUp">
+            <div className="flex items-center justify-between border-b border-zinc-900 pb-2">
+              <span className="text-[8px] font-mono text-cyan-400 font-bold tracking-widest uppercase">
+                ACTIVE QUEUE
+              </span>
+              <span className="text-[8px] font-mono text-zinc-600">
+                {roster.length} TOTAL REQUESTS
+              </span>
+            </div>
+            
+            <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
+              {roster.map((player, index) => (
+                <div key={index} className="flex items-center justify-between p-2 bg-zinc-900/20 border border-zinc-900 rounded-lg text-[10px]">
+                  <div>
+                    <span className="font-bold text-white tracking-wide uppercase">{player.name}</span>
+                    <span className="text-[8px] font-mono text-zinc-500 ml-2">// {player.position} - {player.height}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[8px] font-mono text-zinc-600 tracking-tighter">{player.id}</span>
+                    <span className={`text-[7px] font-mono px-1.5 py-0.5 rounded font-bold tracking-wider ${
+                      player.status === 'APPROVED' ? 'bg-emerald-950/40 text-emerald-400 border border-emerald-900/50' : 'bg-amber-950/40 text-amber-400 border border-amber-900/50'
+                    }`}>
+                      {player.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+    </div>
+  );
+}

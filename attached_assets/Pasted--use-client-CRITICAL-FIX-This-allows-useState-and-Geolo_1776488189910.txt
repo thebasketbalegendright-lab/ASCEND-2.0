@@ -1,0 +1,130 @@
+"use client"; // CRITICAL FIX: This allows useState and Geolocation to work
+
+import React, { useState, useEffect } from 'react';
+
+// --- THE LOGIC ENGINE ---
+export default function UBAPortal() {
+  const [step, setStep] = useState('GATE'); // GATE, SIGNIN, DASHBOARD
+  const [accessCode, setAccessCode] = useState('');
+  const [user, setUser] = useState(null);
+  const [isAtNode, setIsAtNode] = useState(false);
+
+  // 1. THE GATE: THE SOVEREIGN CODE
+  const handleGateUnlock = () => {
+    if (accessCode.toUpperCase() === "SOVEREIGN2026") {
+      setStep('SIGNIN');
+    } else {
+      alert("Integrity Check Failed.");
+    }
+  };
+
+  // 2. THE SIGN-IN: FOR THE 50 PILOTS
+  const handleSignIn = (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    setUser({ email, merit: 0, integrity: 100 });
+    setStep('DASHBOARD');
+  };
+
+  // 3. THE NODE CHECK: CENTURA DOME GEOFENCE
+  const verifyLocation = () => {
+    if (!navigator.geolocation) return alert("GPS Required for UBA Verification.");
+    
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const DOME_LAT = 26.2750; 
+      const DOME_LON = -80.1830;
+      const dist = Math.sqrt(
+        Math.pow(pos.coords.latitude - DOME_LAT, 2) + 
+        Math.pow(pos.coords.longitude - DOME_LON, 2)
+      );
+      
+      if (dist < 0.0015) { // Node 1 Radius
+        setIsAtNode(true);
+      } else {
+        alert("You are outside the Centura Dome Node.");
+      }
+    });
+  };
+
+  // --- THE UI VIEWS ---
+  return (
+    <main style={styles.container}>
+      {/* PHASE 1: THE SOVEREIGN GATE */}
+      {step === 'GATE' && (
+        <div style={styles.centerBox}>
+          <h1 style={styles.logo}>UBA</h1>
+          <p style={styles.tagline}>UPLIFTING BASKETBALL ASSOCIATION</p>
+          <input 
+            style={styles.input} 
+            placeholder="ENTER ACCESS CODE" 
+            onChange={(e) => setAccessCode(e.target.value)}
+          />
+          <button style={styles.goldBtn} onClick={handleGateUnlock}>ASCEND</button>
+        </div>
+      )}
+
+      {/* PHASE 2: ASCENSION PLAYGROUND SIGN-IN */}
+      {step === 'SIGNIN' && (
+        <div style={styles.centerBox}>
+          <h2 style={styles.subTitle}>PLAYGROUND SIGN-IN</h2>
+          <form onSubmit={handleSignIn} style={styles.form}>
+            <input name="email" type="email" placeholder="ATHLETE EMAIL" style={styles.input} required />
+            <input type="password" placeholder="SECURE PIN" style={styles.input} required />
+            <button type="submit" style={styles.goldBtn}>VERIFY IDENTITY</button>
+          </form>
+        </div>
+      )}
+
+      {/* PHASE 3: NODE 1 DASHBOARD (THE SUMMER DRAFT) */}
+      {step === 'DASHBOARD' && (
+        <div style={styles.dashboard}>
+          <header style={styles.dashHeader}>
+            <div>
+              <h2 style={{margin:0}}>NODE 1</h2>
+              <small style={{color:'#666'}}>{user.email}</small>
+            </div>
+            <div style={isAtNode ? styles.statusOn : styles.statusOff}>
+              {isAtNode ? "VERIFIED AT DOME" : "OFF-GRID"}
+            </div>
+          </header>
+
+          <section style={styles.meritCard}>
+            <h3>DRAFT ELIGIBILITY</h3>
+            <div style={styles.statRow}>
+              <span>MERIT: {user.merit}</span>
+              <span>INTEGRITY: {user.integrity}%</span>
+            </div>
+            <p style={{fontSize:'12px', color:'#888', marginTop:'10px'}}>
+              Selection Status: PILOT CANDIDATE
+            </p>
+          </section>
+
+          {!isAtNode && (
+            <button style={styles.fixedBottomBtn} onClick={verifyLocation}>
+              CHECK-IN AT CENTURA DOME
+            </button>
+          )}
+        </div>
+      )}
+    </main>
+  );
+}
+
+// --- SOVEREIGN STYLES (BLACK & GOLD) ---
+const styles = {
+  container: { backgroundColor: '#000', color: '#fff', height: '100vh', fontFamily: 'sans-serif' },
+  centerBox: { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%' },
+  logo: { fontSize: '4rem', fontWeight: '900', margin: 0, color: '#FFD700', letterSpacing: '-3px' },
+  tagline: { color: '#555', fontSize: '10px', letterSpacing: '2px', marginBottom: '30px' },
+  subTitle: { color: '#FFD700', marginBottom: '20px' },
+  form: { display: 'flex', flexDirection: 'column', width: '280px' },
+  input: { backgroundColor: '#111', border: '1px solid #333', color: '#fff', padding: '15px', marginBottom: '10px', borderRadius: '4px', textAlign: 'center' },
+  goldBtn: { backgroundColor: '#FFD700', color: '#000', padding: '15px', border: 'none', fontWeight: 'bold', cursor: 'pointer', borderRadius: '4px' },
+  dashboard: { padding: '20px' },
+  dashHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #222', paddingBottom: '15px' },
+  statusOn: { color: '#39FF14', fontSize: '12px', fontWeight: 'bold' },
+  statusOff: { color: '#ff4b4b', fontSize: '12px', fontWeight: 'bold' },
+  meritCard: { backgroundColor: '#111', padding: '20px', borderRadius: '8px', marginTop: '20px', borderLeft: '4px solid #FFD700' },
+  statRow: { display: 'flex', justifyContent: 'space-between', marginTop: '10px', fontWeight: 'bold' },
+  fixedBottomBtn: { position: 'fixed', bottom: 0, left: 0, width: '100%', padding: '20px', backgroundColor: '#FFD700', border: 'none', fontWeight: 'bold', fontSize: '16px' }
+};

@@ -1,0 +1,109 @@
+import React from 'react';
+
+const NodeTrainingDrills = () => {
+  // Mock data matching the Centura Dome active tracking state
+  const sessionData = {
+    facilityName: "Centura Dome",
+    facilityType: "PRIMARY TRAINING FACILITY",
+    playerName: "NICHOLAS WRIGHT",
+    locationVerified: "Centura Parc",
+    trackingStatus: "LIVE",
+    currentTier: "1 (Foundation Tier)",
+    progressionPercentage: 10,
+    drills: [
+      { id: 1, name: "Footwork Fundamentals", xp: 120, completed: true },
+      { id: 2, name: "Defensive Logic Drills", xp: 150, completed: true },
+      { id: 3, name: "Court Vision Training", xp: 180, completed: false },
+      { id: 4, name: "Ball Handling Basics", xp: 200, completed: false },
+    ]
+  };
+
+  return (
+    <div className="bg-black text-[#00ffcc] font-mono p-6 rounded-3xl border border-[#00ffcc]/20 max-w-4xl mx-auto shadow-[0_0_30px_rgba(0,255,204,0.05)]">
+      
+      {/* Facility Header */}
+      <div className="flex items-center space-x-4 mb-6">
+        <div className="w-12 h-12 bg-[#00ffcc]/10 border border-[#00ffcc] flex items-center justify-center rounded-xl text-xl shadow-[0_0_15px_rgba(0,255,204,0.2)]">
+          ⚡
+        </div>
+        <div>
+          <h2 className="text-2xl font-black tracking-tight text-white uppercase">{sessionData.facilityName}</h2>
+          <span className="text-[10px] bg-[#00ffcc]/10 text-[#00ffcc] border border-[#00ffcc]/30 px-2 py-0.5 rounded font-bold tracking-wider">
+            {sessionData.facilityType}
+          </span>
+        </div>
+      </div>
+
+      <p className="text-zinc-400 text-xs mb-6">
+        State-of-the-art Smart Arena with advanced performance tracking and AI-powered training systems.
+      </p>
+
+      {/* Live Status Indicator */}
+      <div className="flex items-center space-x-2 text-xs font-bold mb-6 text-[#00ffcc]">
+        <span className="w-2 h-2 bg-[#00ffcc] rounded-full animate-pulse" />
+        <span className="tracking-widest uppercase">• ONLINE & AVAILABLE</span>
+      </div>
+
+      {/* Session Console Box */}
+      <div className="bg-[#031410] border border-[#00ffcc]/30 rounded-xl p-5 mb-6 space-y-2 text-xs">
+        <div className="text-emerald-400 font-bold tracking-wider mb-3">● SESSION OPEN</div>
+        <p className="text-white">WELCOME ASCENDER <span className="text-[#00ffcc] font-bold">{sessionData.playerName}</span>. The Node is active.</p>
+        <p className="text-zinc-400">&gt; Location verified: <span className="text-white">{sessionData.locationVerified}</span></p>
+        <p className="text-zinc-400">&gt; Status: <span className="text-emerald-400 font-bold">SESSION_OPEN</span></p>
+        <p className="text-zinc-400">&gt; Tracking: <span className="text-[#00ffcc] font-bold animate-pulse">{sessionData.trackingStatus}</span></p>
+      </div>
+
+      {/* Tier Heading */}
+      <div className="border border-[#00ffcc]/20 bg-[#020d0b] rounded-xl p-4 mb-6">
+        <div className="flex items-center space-x-2 text-xs text-amber-400 font-bold uppercase tracking-wider mb-1">
+          <span>🔓 UNLOCKED</span>
+        </div>
+        <h3 className="text-sm font-bold text-white uppercase">Foundation Drills (Footwork & Defensive Logic)</h3>
+        <p className="text-zinc-500 text-[11px] mt-1">&gt; Player Level: <span className="text-[#00ffcc] font-semibold">{sessionData.currentTier}</span></p>
+      </div>
+
+      {/* Active Drills List */}
+      <div className="space-y-3 mb-8">
+        <h4 className="text-[11px] font-bold text-[#00ffcc] tracking-widest uppercase mb-2">&gt; ACTIVE DRILLS</h4>
+        {sessionData.drills.map((drill) => (
+          <div 
+            key={drill.id} 
+            className={`flex justify-between items-center p-4 rounded-xl border transition-all ${
+              drill.completed 
+                ? 'bg-[#041a15] border-[#00ffcc]/30 text-white' 
+                : 'bg-zinc-950 border-zinc-800 text-zinc-600 opacity-40'
+            }`}
+          >
+            <div className="flex items-center space-x-3 text-xs font-bold">
+              <span>{drill.completed ? '✓' : 'o'}</span>
+              <span className={drill.completed ? 'text-white' : 'text-zinc-500'}>{drill.name}</span>
+            </div>
+            <span className="text-xs font-mono font-bold">+{drill.xp} AP</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Tier Progression Bar */}
+      <div className="space-y-2 border-t border-zinc-900 pt-6">
+        <div className="flex justify-between text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
+          <span>• TIER PROGRESSION</span>
+          <span className="text-[#00ffcc]">LVL 1 → LVL 5 (Elite)</span>
+        </div>
+        <div className="h-2 w-full bg-zinc-900 rounded-full overflow-hidden border border-zinc-800">
+          <div 
+            className="h-full bg-gradient-to-r from-emerald-500 to-[#00ffcc] shadow-[0_0_10px_rgba(0,255,204,0.5)] transition-all duration-500" 
+            style={{ width: `${sessionData.progressionPercentage}%` }}
+          />
+        </div>
+        <div className="flex justify-between text-[9px] font-bold text-zinc-600 uppercase">
+          <span>Foundation</span>
+          <span className="text-[#00ffcc]">{sessionData.progressionPercentage}%</span>
+          <span>Elite</span>
+        </div>
+      </div>
+
+    </div>
+  );
+};
+
+export default NodeTrainingDrills;

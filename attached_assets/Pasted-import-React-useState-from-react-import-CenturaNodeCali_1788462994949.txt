@@ -1,0 +1,62 @@
+import React, { useState } from 'react';
+import CenturaNodeCalibration from './CenturaNodeCalibration';
+
+export default function PlayerCentralEngine() {
+  const [activeTab, setActiveTab] = useState('HOME');
+  const [checkInPoints, setCheckInPoints] = useState(0);
+
+  const handleCheckInComplete = (data) => {
+    setCheckInPoints((prev) => prev + data.pointsAwarded);
+    // Switch back to HOME after check-in if desired, or keep in LOBBY
+  };
+
+  return (
+    <div className="w-full min-h-screen bg-[#030712] text-white font-mono p-4 md:p-6 relative overflow-hidden">
+      
+      {/* GLOBAL SYSTEM NAVIGATION TABS */}
+      <nav className="grid grid-cols-5 gap-2 text-xs font-black max-w-6xl mx-auto mb-4">
+        {[
+          { id: 'HOME', label: '🏠 HOME' },
+          { id: 'LOBBY', label: '🎮 LOBBY' },
+          { id: 'EXPLORE', label: '🔎 EXPLORE' },
+          { id: 'SUPPORT', label: '🏆 SUPPORT' },
+          { id: 'PROFILE', label: '👤 PROFILE' }
+        ].map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`py-2.5 rounded-xl border transition cursor-pointer flex items-center justify-center ${
+                isActive
+                  ? 'bg-cyan-400 text-black border-cyan-300 font-black shadow-[0_0_15px_rgba(34,211,238,0.4)]'
+                  : 'bg-slate-950/80 hover:bg-slate-900 text-gray-400 hover:text-white border-slate-800'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* DYNAMIC TAB CONTENT SWITCHER */}
+      {activeTab === 'LOBBY' ? (
+        <CenturaNodeCalibration
+          onConfirmCheckIn={handleCheckInComplete}
+          onLeaveLobby={() => setActiveTab('HOME')}
+        />
+      ) : activeTab === 'HOME' ? (
+        /* YOUR DASHBOARD HOME GRID HERE */
+        <div className="max-w-6xl mx-auto">
+          {/* Main Level 0 HUD Content */}
+        </div>
+      ) : (
+        /* OTHER TABS (EXPLORE, SUPPORT, PROFILE) */
+        <div className="text-center py-20 text-gray-500">
+          SECTION INITIALIZING...
+        </div>
+      )}
+
+    </div>
+  );
+}

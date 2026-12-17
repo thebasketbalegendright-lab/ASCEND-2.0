@@ -1,0 +1,21 @@
+{
+  "projects": {
+    "default": "uba-dashboard"
+  },
+  "targets": {
+    "uba-dashboard": {
+      "storage": {
+        "production": [
+          "uba-dashboard.firebasestorage.app"
+        ]
+      }
+    },
+    "demo-highlight-rules-test": {
+      "storage": {
+        "production": [
+          "demo-highlight-rules-test.appspot.com"
+        ]
+      }
+    }
+  }
+}

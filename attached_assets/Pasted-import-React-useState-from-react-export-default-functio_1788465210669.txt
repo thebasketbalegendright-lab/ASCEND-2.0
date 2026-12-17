@@ -1,0 +1,271 @@
+import React, { useState } from 'react';
+
+export default function FanCentralEngine() {
+  const [activeTab, setActiveTab] = useState('HOME');
+
+  return (
+    <div className="w-full min-h-screen bg-[#030712] text-white font-mono p-4 md:p-6 relative overflow-hidden selection:bg-cyan-400 selection:text-black">
+      
+      {/* BACKGROUND CITY GRID EFFECT */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-950/20 via-slate-950/90 to-black pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#082f49_1px,transparent_1px),linear-gradient(to_bottom,#082f49_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-20 pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto space-y-4 relative z-10">
+        
+        {/* TOP SYSTEM BAR & HEADER */}
+        <div className="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 flex flex-col md:flex-row justify-between items-center gap-4 shadow-[0_0_20px_rgba(34,211,238,0.1)]">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-cyan-950 border border-cyan-400 flex items-center justify-center font-black text-cyan-400 text-lg">
+              A
+            </div>
+            <div>
+              <span className="text-[9px] text-cyan-400 font-bold block tracking-widest">
+                UBA FAN CENTRAL [ACCESS NODE: @FAN_ATIC_00]
+              </span>
+              <h1 className="text-xl font-black text-white tracking-wide">
+                WELCOME, <span className="text-cyan-400">@FAN_ATIC_00!</span> 🏀
+              </h1>
+              <p className="text-[10px] text-gray-400">Welcome to your Fan Dashboard!</p>
+            </div>
+          </div>
+
+          {/* XP BAR */}
+          <div className="w-full md:w-64 space-y-1">
+            <div className="flex justify-between text-[9px] font-bold text-cyan-400">
+              <span>XP LEVEL 0</span>
+              <span>0 / 1000 XP</span>
+            </div>
+            <div className="w-full h-2 bg-slate-900 border border-cyan-500/30 rounded-full overflow-hidden">
+              <div className="bg-cyan-400 h-full w-0 transition-all duration-500" />
+            </div>
+          </div>
+        </div>
+
+        {/* NAVIGATION SYSTEM TABS */}
+        <nav className="grid grid-cols-5 gap-2 text-xs font-black">
+          {[
+            { id: 'HOME', label: '🏠 HOME' },
+            { id: 'LOBBY', label: '🎮 LOBBY' },
+            { id: 'EXPLORE', label: '🔎 EXPLORE' },
+            { id: 'SUPPORT', label: '🏆 SUPPORT' },
+            { id: 'PROFILE', label: '👤 PROFILE' }
+          ].map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`py-2.5 rounded-xl border transition cursor-pointer flex items-center justify-center ${
+                  isActive
+                    ? 'bg-cyan-400 text-black border-cyan-300 font-black shadow-[0_0_15px_rgba(34,211,238,0.4)]'
+                    : 'bg-slate-950/80 hover:bg-slate-900 text-gray-400 hover:text-white border-slate-800'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* MAIN DASHBOARD GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+          {/* COLUMN 1: LIVE MAP & NETWORK FEEDS */}
+          <div className="space-y-4">
+            
+            {/* LIVE NETWORK MATCH MAP */}
+            <div className="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
+              <span className="text-[10px] text-cyan-400 font-bold tracking-widest block uppercase">
+                LIVE NETWORK MATCH MAP
+              </span>
+              
+              <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-6 text-center space-y-2">
+                <span className="text-3xl block">🌐</span>
+                <p className="text-xs text-gray-400 font-bold">NO COURT NODES LIVE</p>
+                <p className="text-[9px] text-gray-500">Telemetry will activate when a match starts</p>
+              </div>
+            </div>
+
+            {/* FEATURED ASCENSIONS */}
+            <div className="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
+              <span className="text-[10px] text-cyan-400 font-bold tracking-widest block uppercase">
+                FEATURED ASCENSIONS
+              </span>
+              <div className="bg-slate-900/60 border border-slate-800 p-3 rounded-xl text-center text-xs text-gray-500">
+                NO FEATURED PLAYERS CURRENTLY PROMOTED
+              </div>
+            </div>
+
+            {/* NETWORK NEWS & LIVE MERIT FEED */}
+            <div className="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 space-y-2">
+              <span className="text-[10px] text-cyan-400 font-bold tracking-widest block uppercase">
+                NETWORK NEWS
+              </span>
+              <div className="bg-slate-900/60 border border-slate-800 p-3 rounded-xl text-center text-xs text-gray-500">
+                LIVE MERIT FEED EMPTY • AWAITING RECENT NODE ALERTS
+              </div>
+            </div>
+
+            {/* EXPLORE & SEARCH */}
+            <div className="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
+              <span className="text-[10px] text-cyan-400 font-bold tracking-widest block uppercase">
+                EXPLORE & RANKINGS
+              </span>
+              <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between text-xs text-gray-500">
+                <span>Search nodes, players, teams...</span>
+                <span>🔍</span>
+              </div>
+              <div className="bg-slate-900/60 border border-slate-800 p-3 rounded-xl text-center text-xs text-gray-500">
+                NO RANKING DATA AVAILABLE
+              </div>
+            </div>
+
+          </div>
+
+          {/* COLUMN 2: DISCOVERY, SUPPORT & ENGAGEMENT */}
+          <div className="space-y-4">
+            
+            {/* DISCOVER GAMES & EVENTS */}
+            <div className="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
+              <span className="text-[10px] text-cyan-400 font-bold tracking-widest block uppercase">
+                DISCOVER GAMES
+              </span>
+              <div className="bg-slate-900/60 border border-slate-800 p-3 rounded-xl text-center text-xs text-gray-500">
+                NO LIVE TEAMS MATCHES SCHEDULED
+              </div>
+            </div>
+
+            {/* FAN ACCOMPLISHMENTS & SUPPORT */}
+            <div className="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
+              <span className="text-[10px] text-cyan-400 font-bold tracking-widest block uppercase">
+                FAN ACCOMPLISHMENTS
+              </span>
+              <div className="flex justify-around items-center bg-slate-900/80 border border-slate-800 p-3 rounded-xl">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="text-center opacity-30">
+                    <span className="text-xl block">🏆</span>
+                    <span className="text-[8px] text-gray-400 font-bold">LOCKED</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* PLAYER SUPPORT */}
+              <div className="space-y-2 pt-2">
+                <span className="text-[9px] text-cyan-400 font-bold uppercase block">PLAYER SUPPORT</span>
+                <div className="bg-slate-900/60 border border-slate-800 p-3 rounded-xl text-center text-xs text-gray-500">
+                  NO FOLLOWED PLAYERS TO CHEER
+                </div>
+              </div>
+
+              {/* OFFICIAL UBA MERCH */}
+              <div className="space-y-2 pt-2">
+                <span className="text-[9px] text-cyan-400 font-bold uppercase block">OFFICIAL UBA MERCH</span>
+                <div className="grid grid-cols-3 gap-2">
+                  {[1, 2, 3].map((item) => (
+                    <div key={item} className="bg-slate-900 border border-slate-800 p-2 rounded-xl text-center opacity-40">
+                      <span className="text-lg block">👕</span>
+                      <span className="text-[8px] text-gray-400 block">MERCH</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* ENGAGEMENT CHALLENGES */}
+              <div className="space-y-2 pt-2">
+                <span className="text-[9px] text-cyan-400 font-bold uppercase block">ENGAGEMENT CHALLENGES</span>
+                <div className="bg-slate-900/60 border border-slate-800 p-3 rounded-xl text-center text-xs text-gray-500">
+                  NO ACTIVE POLLS OR PREDICTIONS OPEN
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* COLUMN 3: FAN PROFILE & WALLET */}
+          <div className="space-y-4">
+            
+            {/* ACTIVE ASCEND ACTIVITY */}
+            <div className="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 space-y-2">
+              <span className="text-[10px] text-cyan-400 font-bold tracking-widest block uppercase">
+                ACTIVE ASCEND ACTIVITY
+              </span>
+              <div className="bg-slate-900/60 border border-slate-800 p-3 rounded-xl text-center text-xs text-gray-500">
+                NO ACTIVE FAN CHALLENGES ENTERED
+              </div>
+            </div>
+
+            {/* FAN PROFILE CARD */}
+            <div className="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
+              <span className="text-[10px] text-cyan-400 font-bold tracking-widest block uppercase">
+                PROFILE & LEVEL
+              </span>
+
+              <div className="flex items-center gap-3 bg-slate-900/80 border border-slate-800 p-3 rounded-xl">
+                <div className="w-12 h-12 rounded-xl bg-slate-950 border border-cyan-400 flex items-center justify-center text-xl font-bold">
+                  🎧
+                </div>
+                <div>
+                  <h3 className="text-sm font-black text-white">@FAN_ATIC_00</h3>
+                  <span className="text-[9px] bg-cyan-950 text-cyan-400 px-2 py-0.5 rounded border border-cyan-800 font-black inline-block mt-0.5">
+                    LEVEL 0 - SUPPORTER
+                  </span>
+                </div>
+              </div>
+
+              {/* FAN BADGES & ACHIEVEMENTS */}
+              <div className="space-y-2">
+                <span className="text-[9px] text-gray-400 font-bold uppercase block">
+                  FAN BADGES & ACHIEVEMENTS
+                </span>
+                <div className="grid grid-cols-4 gap-2">
+                  {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+                    <div key={i} className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center opacity-30 text-xs">
+                      🔒
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* FAN ACTION TABS */}
+              <div className="grid grid-cols-3 gap-1 pt-1 text-[8px] font-bold text-center">
+                <div className="bg-slate-900 border border-slate-800 p-2 rounded-lg text-gray-500">
+                  WATCHED GAMES (0)
+                </div>
+                <div className="bg-slate-900 border border-slate-800 p-2 rounded-lg text-gray-500">
+                  PREDICTIONS HISTORY (0)
+                </div>
+                <div className="bg-slate-900 border border-slate-800 p-2 rounded-lg text-gray-500">
+                  TRADE HISTORY (0)
+                </div>
+              </div>
+
+              {/* HISTORY & WALLET */}
+              <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-xl flex justify-between items-center text-xs">
+                <div>
+                  <span className="text-[9px] text-gray-500 block font-bold">MERIT CREDITS BALANCE</span>
+                  <span className="font-black text-white">0.00 MC</span>
+                </div>
+                <button className="px-2.5 py-1 bg-slate-800 border border-slate-700 text-cyan-400 rounded-lg text-[9px] font-bold uppercase">
+                  MANAGE WALLET
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* BOTTOM NETWORK ACCESS PORT */}
+        <div className="pt-2">
+          <button className="w-full py-4 bg-gradient-to-r from-cyan-500 via-sky-400 to-cyan-500 hover:from-cyan-400 hover:to-cyan-300 text-black font-black text-sm uppercase tracking-widest rounded-2xl shadow-[0_0_25px_rgba(34,211,238,0.4)] transition cursor-pointer">
+            ENTER NODE NETWORK HUB &gt;
+            <span className="block text-[9px] font-bold uppercase tracking-normal opacity-80">(STREAM, PREDICT, TRADE)</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  );
+}

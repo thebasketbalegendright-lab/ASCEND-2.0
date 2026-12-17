@@ -1,0 +1,74 @@
+{/* SMART ARENA / ASCENDILAB FEATURE SECTION */}
+<div style={{ padding: "60px 20px", background: "#050914", textAlign: "center", color: "#fff" }}>
+  
+  {/* HERO HEADER */}
+  <h1 style={{ fontSize: "42px", fontWeight: "bold", margin: 0 }}>
+    Welcome to the <span style={{ color: "#00E5FF" }}>Smart Arena</span>
+  </h1>
+  <p style={{ color: "#94a3b8", fontSize: "16px", maxWidth: "680px", margin: "16px auto 40px auto", lineHeight: "1.5" }}>
+    Track your court analytics, drill performance, and AP progression in real time. Powered by player telemetry and dynamic Merit Scoring.
+  </p>
+
+  {/* 4 CORE FEATURE CARDS */}
+  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "20px", maxWidth: "1100px", margin: "0 auto 40px auto" }}>
+    
+    <div style={{ background: "rgba(10, 15, 24, 0.7)", border: "1px solid #1e293b", borderRadius: "12px", padding: "24px", textAlign: "left" }}>
+      <div style={{ color: "#00E5FF", fontSize: "24px", marginBottom: "12px" }}>📈</div>
+      <h3 style={{ color: "#fff", margin: "0 0 8px 0", fontSize: "18px" }}>Real-Time Analytics</h3>
+      <p style={{ color: "#64748b", fontSize: "13px", margin: 0 }}>Advanced tracking systems monitor every move, providing instant performance data.</p>
+    </div>
+
+    <div style={{ background: "rgba(10, 15, 24, 0.7)", border: "1px solid #1e293b", borderRadius: "12px", padding: "24px", textAlign: "left" }}>
+      <div style={{ color: "#00E5FF", fontSize: "24px", marginBottom: "12px" }}>⚡</div>
+      <h3 style={{ color: "#fff", margin: "0 0 8px 0", fontSize: "18px" }}>Smart Court Tech</h3>
+      <p style={{ color: "#64748b", fontSize: "13px", margin: 0 }}>Interactive floor displays with dynamic zones and responsive training feedback.</p>
+    </div>
+
+    <div style={{ background: "rgba(10, 15, 24, 0.7)", border: "1px solid #1e293b", borderRadius: "12px", padding: "24px", textAlign: "left" }}>
+      <div style={{ color: "#00E5FF", fontSize: "24px", marginBottom: "12px" }}>📊</div>
+      <h3 style={{ color: "#fff", margin: "0 0 8px 0", fontSize: "18px" }}>Performance Metrics</h3>
+      <p style={{ color: "#64748b", fontSize: "13px", margin: 0 }}>Live stats projection, AP tracking, and personalized improvement insights.</p>
+    </div>
+
+    <div style={{ background: "rgba(10, 15, 24, 0.7)", border: "1px solid #1e293b", borderRadius: "12px", padding: "24px", textAlign: "left" }}>
+      <div style={{ color: "#00E5FF", fontSize: "24px", marginBottom: "12px" }}>🛡️</div>
+      <h3 style={{ color: "#fff", margin: "0 0 8px 0", fontSize: "18px" }}>AI-Powered Training</h3>
+      <p style={{ color: "#64748b", fontSize: "13px", margin: 0 }}>Intelligent systems that adapt to your playing style and target skill gaps.</p>
+    </div>
+
+  </div>
+
+  {/* STAT COUNTERS BAR */}
+  <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px", maxWidth: "900px", margin: "0 auto 60px auto" }}>
+    <div style={{ background: "#030712", border: "1px solid #1e293b", borderRadius: "8px", padding: "16px" }}>
+      <div style={{ color: "#00E5FF", fontSize: "28px", fontWeight: "bold" }}>360°</div>
+      <div style={{ color: "#64748b", fontSize: "12px", marginTop: "4px" }}>Coverage</div>
+    </div>
+    <div style={{ background: "#030712", border: "1px solid #1e293b", borderRadius: "8px", padding: "16px" }}>
+      <div style={{ color: "#00E5FF", fontSize: "28px", fontWeight: "bold" }}>&lt; 1ms</div>
+      <div style={{ color: "#64748b", fontSize: "12px", marginTop: "4px" }}>Response Time</div>
+    </div>
+    <div style={{ background: "#030712", border: "1px solid #1e293b", borderRadius: "8px", padding: "16px" }}>
+      <div style={{ color: "#00E5FF", fontSize: "28px", fontWeight: "bold" }}>100+</div>
+      <div style={{ color: "#64748b", fontSize: "12px", marginTop: "4px" }}>Data Points</div>
+    </div>
+    <div style={{ background: "#030712", border: "1px solid #1e293b", borderRadius: "8px", padding: "16px" }}>
+      <div style={{ color: "#00E5FF", fontSize: "28px", fontWeight: "bold" }}>4K</div>
+      <div style={{ color: "#64748b", fontSize: "12px", marginTop: "4px" }}>Display Quality</div>
+    </div>
+  </div>
+
+  {/* BOTTOM NODE CALLOUT */}
+  <div style={{ maxWidth: "700px", margin: "0 auto" }}>
+    <span style={{ background: "rgba(0, 229, 255, 0.1)", border: "1px solid #00E5FF", color: "#00E5FF", padding: "6px 14px", borderRadius: "20px", fontSize: "12px", fontWeight: "bold" }}>
+      📍 Testing & Growth Node
+    </span>
+    <h2 style={{ fontSize: "32px", color: "#00E5FF", marginTop: "16px", marginBottom: "8px" }}>
+      Ascension Playground
+    </h2>
+    <p style={{ color: "#94a3b8", fontSize: "14px", lineHeight: "1.6" }}>
+      Centura Parc serves as the Ascension Playground node where testers can go to grow, develop their skills, and experience next-generation basketball training technology.
+    </p>
+  </div>
+
+</div>

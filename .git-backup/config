@@ -1,0 +1,70 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+[remote "gitsafe-backup"]
+	url = git://gitsafe:5418/backup.git
+	fetch = +refs/heads/*:refs/remotes/gitsafe-backup/*
+	skipFetchAll = true
+	lfsurl = http://gitsafe:5419
+[remote "origin"]
+	url = https://github.com/thebasketbalegendright-lab/ASCEND-2.0.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
+	vscode-merge-base = origin/main
+[lfs "http://gitsafe:5419"]
+	locksverify = false
+[remote "subrepl-eky3c7tc"]
+	url = git+ssh://git@ssh.worf.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-eky3c7tc/*
+	lfsurl = ssh://git@ssh.worf.replit.dev/home/runner/workspace
+[lfs]
+	repositoryformatversion = 0
+[remote "subrepl-8cfngo4x"]
+	url = git+ssh://git@ssh.worf.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-8cfngo4x/*
+	lfsurl = ssh://git@ssh.worf.replit.dev/home/runner/workspace
+[remote "subrepl-gz9f48vx"]
+	url = git+ssh://git@ssh.worf.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-gz9f48vx/*
+	lfsurl = ssh://git@ssh.worf.replit.dev/home/runner/workspace
+[remote "subrepl-esgoau8v"]
+	url = git+ssh://git@ssh.worf.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-esgoau8v/*
+	lfsurl = ssh://git@ssh.worf.replit.dev/home/runner/workspace
+[remote "subrepl-bygsr82a"]
+	url = git+ssh://git@ssh.worf.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-bygsr82a/*
+	lfsurl = ssh://git@ssh.worf.replit.dev/home/runner/workspace
+[remote "subrepl-zgm1xi0j"]
+	url = git+ssh://git@ssh.worf.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-zgm1xi0j/*
+	lfsurl = ssh://git@ssh.worf.replit.dev/home/runner/workspace
+[remote "subrepl-1kg97n2h"]
+	url = git+ssh://git@ssh.worf.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-1kg97n2h/*
+	lfsurl = ssh://git@ssh.worf.replit.dev/home/runner/workspace
+[remote "subrepl-wyd3tns8"]
+	url = git+ssh://git@ssh.worf.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-wyd3tns8/*
+	lfsurl = ssh://git@ssh.worf.replit.dev/home/runner/workspace
+[remote "subrepl-ndc1zhs6"]
+	url = git+ssh://git@ssh.worf.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-ndc1zhs6/*
+	lfsurl = ssh://git@ssh.worf.replit.dev/home/runner/workspace
+[remote "subrepl-fco7hotw"]
+	url = git+ssh://git@ssh.worf.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-fco7hotw/*
+	lfsurl = ssh://git@ssh.worf.replit.dev/home/runner/workspace
+[branch "feature/dribble-animation"]
+	vscode-merge-base = origin/main
+[pull]
+	rebase = true
+[branch "feature/founders-season-zero-badge"]
+	vscode-merge-base = origin/main
+[http]
+	postBuffer = 524288000
+	compression = 0

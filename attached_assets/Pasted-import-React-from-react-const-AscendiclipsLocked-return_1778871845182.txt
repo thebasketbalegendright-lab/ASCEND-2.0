@@ -1,0 +1,52 @@
+import React from 'react';
+
+const AscendiclipsLocked = () => {
+  return (
+    <div className="bg-zinc-900/60 border border-purple-500/20 rounded-3xl p-10 flex flex-col items-center justify-center text-center">
+      
+      {/* Visual Identity */}
+      <div className="relative mb-8">
+        <div className="absolute inset-0 bg-purple-500/20 rounded-full blur-2xl animate-pulse" />
+        <div className="relative w-24 h-24 border-2 border-purple-500 rounded-2xl flex items-center justify-center bg-black/40">
+           <span className="text-4xl">🎬</span>
+        </div>
+      </div>
+
+      <h2 className="text-3xl font-black italic tracking-tighter text-white uppercase">
+        Ascendiclips
+      </h2>
+      <p className="text-purple-400 text-[10px] font-bold tracking-[0.4em] mt-2 mb-6">
+        DIGITAL FILM ROOM // LOCKED
+      </p>
+
+      {/* The Gatekeeper Message */}
+      <div className="max-w-sm space-y-4">
+        <p className="text-zinc-400 text-xs leading-relaxed uppercase font-medium">
+          Highlight archival is active. <br />
+          Full playback and editing suite unlocks after <br />
+          <span className="text-white">Pilot Phase Deployment (Q3 2026).</span>
+        </p>
+        
+        <div className="pt-4 flex flex-col gap-2">
+           <div className="flex justify-between text-[8px] text-zinc-500 font-bold uppercase tracking-widest">
+              <span>Clips Archived</span>
+              <span className="text-purple-400">0</span>
+           </div>
+           <div className="h-1 bg-zinc-800 rounded-full overflow-hidden">
+              <div className="h-full bg-purple-500/40 w-0" />
+           </div>
+        </div>
+      </div>
+
+      <button className="mt-10 px-10 py-3 border border-purple-500/30 text-[10px] text-zinc-500 font-black uppercase tracking-[0.3em] rounded-full cursor-not-allowed">
+        Enter Screening Room
+      </button>
+
+      <p className="mt-6 text-[8px] text-zinc-700 font-mono italic">
+        Secured by UBA Media Protocol // No Playback Credentials Detected
+      </p>
+    </div>
+  );
+};
+
+export default AscendiclipsLocked;

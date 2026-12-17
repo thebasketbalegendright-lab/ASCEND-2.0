@@ -1,0 +1,79 @@
+// backend/matchLogic.js
+
+// Adjustable attribute weights (Defense and Hustle weighted higher)
+const ATTRIBUTE_WEIGHTS = {
+  defense: 0.25,
+  hustle: 0.25,
+  scoring: 0.15,
+  playmaking: 0.15,
+  clutch: 0.10,
+  efficiency: 0.10
+};
+
+/**
+ * Calculates a weighted performance score for a player.
+ */
+function calculateRating(player) {
+  let score = 0;
+  for (const [attr, weight] of Object. entries(ATTRIBUTE_WEIGHTS)) {
+    score += (player[attr] || 0) * weight;
+  }
+  return score;
+}
+
+/**
+ * Calculates a 1v1 matchup between two players, determines the winner,
+ * calculates a capped merit adjustment, and generates a summary string.
+ */
+function calculateMatchup(player1, player2) {
+  const rating1 = calculateRating(player1);
+  const rating2 = calculateRating(player2);
+
+  // Win probability calculation using a standard logistic/sigmoid approximation
+  const ratingDiff = rating1 - rating2;
+  const prob1 = 1 / (1 + Math.pow(10, -ratingDiff / 40));
+  
+  // Determine winner based on higher rating (with a slight probabilistic factor or pure deterministic rating)
+  const isPlayer1Winner = rating1 >= rating2;
+  const winner = isPlayer1Winner ? player1 : player2;
+  const loser = isPlayer1Winner ? player2 : player1;
+
+  // Merit Score Adjustment Calculation
+  // Base gain/loss scaled by efficiency ratio and matchup difficulty
+  const efficiencyRatio = (loser.efficiency || 50) / (winner.efficiency || 50);
+  let baseMeritChange = Math.round(50 * efficiencyRatio * Math.abs(prob1 - (isPlayer1Winner ? 0.5 : -0.5)) * 2);
+  
+  // Ensure a minimum base change
+  if (baseMeritChange < 15) baseMeritChange = 15;
+
+  // Cap the loser's penalty to prevent losing more than 5% of their current merit score
+  const loserMaxLoss = Math.round((loser.meritScore || 1000) * 0.05);
+  const meritAdjustment = Math.min(baseMeritChange, loserMaxLoss);
+
+  // Generate Matchup Summary based on highest stat differential
+  const stats = ['scoring', 'defense', 'playmaking', 'hustle', 'clutch', 'efficiency'];
+  let highestDiffStat = stats[0];
+  let maxDiff = -1;
+
+  stats.forEach(stat => {
+    const diff = Math.abs((player1[stat] || 0) - (player2[stat] || 0));
+    if (diff > maxDiff) {
+      maxDiff = diff;
+      highestDiffStat = stat;
+    }
+  });
+
+  const matchupSummary = `${winner.name || 'Player'} secured the win over ${loser.name || 'Opponent'}, driven by a dominant performance in ${highestDiffStat} and superior overall court management.`;
+
+  return {
+    winner: winner.id,
+    loser: loser.id,
+    meritAdjustment: meritAdjustment,
+    matchupSummary: matchupSummary
+  };
+}
+
+module.exports = {
+  calculateMatchup,
+  ATTRIBUTE_WEIGHTS
+};

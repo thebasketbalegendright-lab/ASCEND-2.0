@@ -1,0 +1,51 @@
+{
+  "functions": {
+    "source": "functions",
+    "codebase": "default",
+    "runtime": "nodejs22",
+    "ignore": [
+      "node_modules",
+      ".git",
+      ".firebase",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "*.local"
+    ],
+    "predeploy": [
+      "npm --prefix \"$RESOURCE_DIR\" run build"
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "predeploy": [
+      "npm run highlights:assert-verified"
+    ]
+  },
+  "storage": [
+    {
+      "target": "production",
+      "bucket": "uba-dashboard.firebasestorage.app",
+      "rules": "storage.rules",
+      "predeploy": [
+        "npm run highlights:assert-verified"
+      ]
+    }
+  ],
+  "highlightMigration": {
+    "inventory": "reports/highlight-inventory.json",
+    "verification": "reports/highlight-verification.json",
+    "deployCommand": "npm run deploy:highlight-rules"
+  },
+  "emulators": {
+    "firestore": {
+      "port": 8080
+    },
+    "storage": {
+      "port": 9199
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  }
+}

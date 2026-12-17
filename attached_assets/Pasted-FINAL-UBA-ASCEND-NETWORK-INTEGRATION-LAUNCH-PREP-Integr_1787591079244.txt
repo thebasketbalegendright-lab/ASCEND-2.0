@@ -1,0 +1,118 @@
+FINAL UBA / ASCEND NETWORK INTEGRATION + LAUNCH PREP
+
+Integrate all newly added files into the existing UBA / Ascend Network application.
+
+IMPORTANT:
+- Do NOT rebuild existing features.
+- Do NOT remove working functionality.
+- Do NOT create duplicate pages, components, routes, Firebase collections, or authentication systems.
+- Preserve the current UI/UX and existing data.
+- Inspect the existing project structure before making changes.
+
+1. CONNECT ALL NEW FILES
+- Identify every newly added file and determine its intended purpose.
+- Connect each file to the correct existing page, component, route, or feature.
+- Fix all imports and dependencies.
+- Make sure all newly added functionality communicates with the existing application.
+
+2. FIX APP.TSX
+- Inspect App.tsx and fix any routing, imports, component rendering, authentication, or state-management issues.
+- Make sure every intended route loads correctly.
+- Fix TypeScript/React errors.
+- Make sure there are no duplicate or conflicting routes.
+- Preserve the existing application structure and design.
+
+3. ASCENDITE FAN-BASE PROFILE
+- Fix and connect the Ascendite profile/fan-base experience.
+- Ascendite is the FAN BASE side of the platform.
+- Make sure fans can access the Ascendite experience and navigate through its sidebar.
+- Connect the Ascendite sidebar to all intended fan features.
+- Make sure the Ascendite experience correctly connects fans to players and the broader UBA ecosystem.
+- Do not confuse Ascendite with the player profile.
+
+4. PLAYER SEARCH
+- Add/connect the player search functionality to the existing application.
+- Allow fans/Ascendites to search for players.
+- Search should use the existing player data stored in the application/Firebase.
+- Search results should display the correct players.
+- Selecting a player should open that player's existing player profile.
+- Make sure player search works from the Ascendite/fan experience.
+- Do not create duplicate player databases.
+
+5. PLAYER PROFILES
+- Make sure player profiles are correctly connected to player search.
+- Make sure player information loads from the correct data source.
+- Make sure check-ins/runs and relevant accomplishments are connected to the correct player.
+- Preserve the existing player profile design and functionality.
+
+6. UBA RUNS / CHECK-INS
+- Connect existing UBA Runs/check-ins to the correct player accounts.
+- Make sure check-ins are saved correctly.
+- Make sure relevant activity appears wherever it is intended to appear.
+- Verify that the data persists after refreshing the application.
+
+7. FIREBASE
+- Connect the application to the existing Firebase configuration.
+- Reuse existing authentication and Firestore collections/data models where applicable.
+- Do NOT create duplicate collections when an existing collection already serves the purpose.
+- Verify Firebase reads, writes, authentication, and persistence.
+- Fix Firebase configuration/integration errors.
+
+8. PWA BRANDING
+- Replace the current PWA logo/icon with the official UBA / Ascend Network logo.
+- Update the PWA manifest icons.
+- Update the favicon.
+- Update mobile/Apple touch icons if applicable.
+- Make sure the correct logo appears when the application is installed as a PWA.
+- Do not break PWA installation or service-worker functionality.
+
+9. FINAL ERROR CHECK
+Check and fix:
+- Broken imports
+- TypeScript errors
+- React errors
+- Undefined variables
+- Missing routes
+- Broken navigation
+- Firebase errors
+- Console errors
+- PWA manifest/icon errors
+
+10. COMPLETE USER FLOW TEST
+
+Test the entire application:
+
+Login
+→ UBA Home
+→ Ascendite/Fan Base
+→ Ascendite sidebar
+→ Player Search
+→ Search for player
+→ Open Player Profile
+→ View player information
+→ UBA Run/Check-in
+→ Save data to Firebase
+→ Refresh
+→ Confirm data persists
+→ Navigate back to Ascendite
+→ Verify player remains searchable.
+
+FINAL REQUIREMENT:
+
+Do NOT redesign the application.
+Do NOT add unnecessary features.
+Do NOT replace working systems.
+
+The goal is to CONNECT, FIX, TEST, and PREPARE the existing UBA / Ascend Network application for launch.
+
+Do not stop just because the project compiles. Verify that the features actually communicate with each other.
+
+At the end, report:
+1. Files connected
+2. App.tsx fixes
+3. Ascendite fan-base fixes
+4. Player search implementation
+5. Firebase connections
+6. PWA/logo changes
+7. Errors fixed
+8. Remaining blockers, if any

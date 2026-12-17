@@ -1,0 +1,155 @@
+import React, { useState, useEffect } from 'react';
+
+export default function UbaApp() {
+  // Navigation & UI States
+  const [activeTab, setActiveTab] = useState('accomplishments');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  // ==========================================
+  // PWA DIRECT DOWNLOAD INTERCEPT ENGINE
+  // ==========================================
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [showDownloadBanner, setShowDownloadBanner] = useState(false);
+
+  useEffect(() => {
+    // Listen for the native browser install request
+    window.addEventListener('beforeinstallprompt', (e) => {
+      // Prevent older Android Chrome bars from auto-firing
+      e.preventDefault();
+      // Cache the installation event sequence
+      setDeferredPrompt(e);
+      // Reveal your custom high-visibility download button
+      setShowDownloadBanner(true);
+    });
+
+    // Clean up memory hook if app is successfully installed
+    window.addEventListener('appinstalled', () => {
+      setDeferredPrompt(null);
+      setShowDownloadBanner(false);
+      console.log('UBA Core Installed Successfully to Device Home Screen.');
+    });
+  }, []);
+
+  const handleDownloadClick = async () => {
+    if (!deferredPrompt) return;
+    // Execute the saved installation sequence
+    deferredPrompt.prompt();
+    // Await decision from player
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      console.log('Player initialized UBA installation passport.');
+    }
+    // Clean up the prompt memory
+    setDeferredPrompt(null);
+    setShowDownloadBanner(false);
+  };
+
+  // Verbatim player info matching your official profile data
+  const playerData = {
+    name: "NICK",
+    role: "TWO-WAY ASCENDER",
+    id: "#WRIGHTNICK913",
+    position: "SG / SF",
+    height: "6'4\"",
+    weight: "185 LBS",
+    node: "CENTURA DOME",
+    ascensionScore: 87.6,
+    rank: "ELITE",
+    progress: 78,
+    stats: [
+      { label: 'PPG', val: '20.4' },
+      { label: 'APG', val: '5.6' },
+      { label: 'RPG', val: '6.2' },
+      { label: 'FG%', val: '52.1%' },
+      { label: '3PT%', val: '41.7%' },
+      { label: 'STL', val: '1.8' },
+      { label: 'BLK', val: '0.7' },
+      { label: 'TO', val: '2.1' },
+      { label: '+/-', val: '+6.3', isGreen: true }
+    ]
+  };
+
+  // Exact 7-tab configuration from your project navigation blueprint
+  const navigationTabs = [
+    { id: 'ascendilab', label: 'ASCENDILAB', icon: '🏠' },
+    { id: 'accomplishments', label: 'ASCENDERS ACCOMPLISHMENTS', icon: '👤' },
+    { id: 'progression', label: 'NODE PROGRESSION', icon: '📦' },
+    { id: 'training', label: 'NODE TRAINING', icon: '🎯' },
+    { id: 'map', label: 'NODE MAP', icon: '🗺️' },
+    { id: 'ascendipalace', label: 'ASCENDIPALACE', icon: '🏰' },
+    { id: 'settings', label: 'SETTINGS', icon: '⚙️' }
+  ];
+
+  return (
+    <div className="w-full min-h-screen bg-zinc-950 font-sans text-white relative overflow-x-hidden">
+      
+      {/* ========================================== */}
+      {/* SMART MOBILE DOWNLOAD OVERLAY BANNER       */}
+      {/* ========================================== */}
+      {showDownloadBanner && (
+        <div className="fixed top-0 inset-x-0 z-50 bg-zinc-950 border-b border-cyan-500/40 px-4 py-3 flex items-center justify-between shadow-[0_4px_20px_rgba(6,182,212,0.2)]">
+          <div className="flex items-center gap-3">
+            <span className="text-xl animate-pulse">📲</span>
+            <div>
+              <h4 className="text-xs font-black tracking-wider text-white uppercase font-sans">UBA ECOSYSTEM</h4>
+              <p className="text-[9px] text-cyan-400 font-mono tracking-tight">Bypass App Stores. Install Instantly.</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <button 
+              onClick={handleDownloadClick}
+              className="bg-cyan-500 hover:bg-cyan-400 text-black text-[10px] font-black tracking-widest uppercase px-3 py-2 rounded-md transition-all shadow-[0_0_10px_rgba(6,182,212,0.4)]"
+            >
+              [ DOWNLOAD UBA APP ]
+            </button>
+            <button 
+              onClick={() => setShowDownloadBanner(false)}
+              className="text-zinc-500 hover:text-white font-mono text-xs px-1"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================== */}
+      {/* 1. SIDEBAR SYSTEM                          */}
+      {/* ========================================== */}
+      <div className={`fixed inset-y-0 left-0 z-40 w-72 bg-zinc-950 border-r border-zinc-900/80 p-5 transform transition-transform duration-300 ease-in-out flex flex-col justify-between ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`}>
+        <div className="space-y-8">
+          {/* Brand Header */}
+          <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center gap-2">
+              <span className="text-xl font-black tracking-tighter text-cyan-400 italic">UBA</span>
+              <span className="text-xs font-mono text-zinc-600 tracking-widest">// V1</span>
+            </div>
+            <button onClick={() => setIsSidebarOpen(false)} className="md:hidden text-zinc-500 font-mono text-[10px] uppercase tracking-wider">
+              [ close ]
+            </button>
+          </div>
+
+          {/* Mini-Profile Badge */}
+          <div className="flex items-center gap-3 p-3 bg-zinc-900/20 rounded-xl border border-zinc-900">
+            <div className="w-8 h-8 rounded-full border border-cyan-500/30 bg-zinc-950 flex items-center justify-center text-xs">
+              ⚡
+            </div>
+            <div>
+              <h3 className="font-black text-xs text-white uppercase tracking-wide">Nick</h3>
+              <p className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest">Two-Way Ascender</p>
+            </div>
+          </div>
+
+          {/* Navigation Tab Stack */}
+          <nav className="space-y-1">
+            {navigationTabs.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    setIsSidebarOpen(false);
+                  }}
+                  className={`w-full flex items-center gap-3.5 px-4 py-2.5 rounded-lg font-bold text-[11px] tracking-wider uppercase text-left transition-all ${
+                    isActive
+                      ? 'bg-cyan-950/30 border border-cyan-500/30 text-cyan-400 shadow-

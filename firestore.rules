@@ -1,0 +1,309 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Stamped by the completeRegistration Cloud Function after device
+    // fan-out checks. Client SDK writes cannot set custom auth claims.
+    function hasTrustedDevice() {
+      return request.auth != null
+        && request.auth.token.deviceId is string
+        && request.auth.token.deviceId.size() >= 8;
+    }
+
+    // Generic per-user rate-limit gate: requires a companion write/bump to
+    // _rateLimits/{uid}_{action} in the SAME request that proves at least
+    // minSeconds has elapsed since the last allowed action of that kind.
+    // Mirrors the existing supportEvents atomic cross-doc pattern below.
+    function withinRateLimit(uid, action, minSeconds) {
+      let key = uid + '_' + action;
+      let prior = get(/databases/$(database)/documents/_rateLimits/$(key)).data.get('lastAt', request.time - duration.value(1, 'd'));
+      let after = getAfter(/databases/$(database)/documents/_rateLimits/$(key)).data;
+      return after.lastAt == request.time
+        && request.time > prior + duration.value(minSeconds, 's');
+    }
+
+    function validSlot(clipId) {
+      return clipId in ['slot-1', 'slot-2', 'slot-3'];
+    }
+
+    function isFan() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ascendite';
+    }
+
+    function isPlayer(uid) {
+      return signedInAs(uid)
+        && get(/databases/$(database)/documents/users/$(uid)).data.role == 'ascender';
+    }
+
+    function validProfileFields(uid) {
+      return request.resource.data.keys().hasAll([
+          'uid', 'email', 'fullName', 'username', 'role', 'userType', 'createdAt'
+        ])
+        && request.resource.data.uid == uid
+        && request.resource.data.email is string
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 0
+        && request.resource.data.username is string
+        && request.resource.data.username.size() > 0
+        && request.resource.data.role in ['ascender', 'ascendite']
+        && request.resource.data.userType in ['player', 'fan']
+        && (
+          (request.resource.data.role == 'ascender' && request.resource.data.userType == 'player')
+          || (request.resource.data.role == 'ascendite' && request.resource.data.userType == 'fan')
+        )
+        && request.resource.data.createdAt is string
+        && hasTrustedDevice();
+    }
+
+    function validUserProfile(uid) {
+      return request.resource.data.keys().hasOnly([
+          'uid', 'email', 'fullName', 'handle', 'username', 'role', 'userType', 'gender',
+          'age', 'division', 'eligibilityVerified', 'ascenderId', 'position', 'node', 'heightFeet', 'heightInches',
+          'weight', 'wingspan', 'archetype', 'favoritePlaystyle', 'homeRegion',
+          'fanBadge', 'fanPoints', 'fanPointAwardKeys', 'fanPointsUpdatedAt', 'createdAt'
+        ])
+        && validProfileFields(uid)
+        && verifiedEligibilityIsComplete();
+    }
+
+    function verifiedEligibilityIsComplete() {
+      return !request.resource.data.get('eligibilityVerified', false)
+        || (request.resource.data.keys().hasAll(['age', 'division', 'handle', 'username'])
+          && request.resource.data.age is int
+          && request.resource.data.age >= 14
+          && request.resource.data.age <= 25
+          && request.resource.data.division in ['male', 'female', 'open']
+          && request.resource.data.handle is string
+          && request.resource.data.handle.size() > 0
+          && request.resource.data.username is string
+          && request.resource.data.username.size() > 0);
+    }
+
+    function validEligibilityData() {
+      return (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+            'age', 'division', 'handle', 'username', 'eligibilityVerified'
+          ])
+          || (
+            (!request.resource.data.keys().hasAny(['age'])
+              || (request.resource.data.age is int
+                && request.resource.data.age >= 14
+                && request.resource.data.age <= 25))
+            && (!request.resource.data.keys().hasAny(['division'])
+              || request.resource.data.division in ['male', 'female', 'open'])
+            && (!request.resource.data.keys().hasAny(['handle'])
+              || (request.resource.data.handle is string
+                && request.resource.data.handle.size() > 0))
+            && (!request.resource.data.keys().hasAny(['username'])
+              || (request.resource.data.username is string
+                && request.resource.data.username.size() > 0))
+            && (!request.resource.data.keys().hasAny(['eligibilityVerified'])
+              || request.resource.data.eligibilityVerified == true)
+          )
+        )
+        && verifiedEligibilityIsComplete();
+    }
+
+    function validReservation(uid, clipId) {
+      return request.resource.data.keys().hasOnly([
+          'id', 'name', 'storagePath', 'size', 'contentType', 'ownerId',
+          'status', 'uploadId', 'previous', 'createdAt'
+        ])
+        && request.resource.data.id == clipId
+        && request.resource.data.storagePath
+          == 'highlightClips/' + uid + '/' + request.resource.data.id + '/clip'
+        && request.resource.data.ownerId == uid
+        && request.resource.data.status == 'uploading'
+        && request.resource.data.uploadId is string
+        && request.resource.data.size > 0
+        && request.resource.data.size <= 100 * 1024 * 1024
+        && request.resource.data.contentType in ['video/mp4', 'video/webm', 'video/quicktime']
+        && request.resource.data.createdAt == request.time;
+    }
+
+    function validClip(uid, clipId) {
+      return request.resource.data.keys().hasOnly([
+          'id', 'name', 'url', 'storagePath', 'size', 'contentType', 'uploadId',
+          'status', 'ownerId', 'createdAt'
+        ])
+        && request.resource.data.id == clipId
+        && request.resource.data.ownerId == uid
+        && request.resource.data.storagePath == 'highlightClips/' + uid + '/' + clipId + '/clip'
+        && request.resource.data.uploadId is string
+        && request.resource.data.status == 'ready'
+        && request.resource.data.size > 0
+        && request.resource.data.size <= 100 * 1024 * 1024
+        && request.resource.data.contentType in ['video/mp4', 'video/webm', 'video/quicktime'];
+    }
+
+    match /users/{uid}/highlightClips/{clipId} {
+      allow read: if signedInAs(uid);
+      allow delete: if signedInAs(uid)
+        && (
+          resource.data.status == 'ready'
+          || resource.data.createdAt <= request.time - duration.value(1, 'h')
+        );
+      allow create, update: if signedInAs(uid)
+        && validSlot(clipId)
+        && (validReservation(uid, clipId) || validClip(uid, clipId));
+    }
+
+    match /users/{uid} {
+      allow get: if signedInAs(uid);
+      allow create: if signedInAs(uid) && validUserProfile(uid);
+      allow update: if signedInAs(uid)
+        && hasTrustedDevice()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'fullName', 'email', 'gender', 'userType', 'age', 'division',
+          'eligibilityVerified', 'handle', 'username', 'heightFeet', 'heightInches',
+          'weight', 'wingspan', 'archetype', 'position', 'node',
+          'favoritePlaystyle', 'homeRegion', 'fanBadge'
+        ])
+        && validEligibilityData();
+      allow update: if signedInAs(uid)
+        && hasTrustedDevice()
+        && resource.data.role == 'ascendite'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'fanPoints', 'fanPointAwardKeys', 'fanPointsUpdatedAt'
+        ])
+        && request.resource.data.fanPoints is number
+        && request.resource.data.fanPoints >= resource.data.get('fanPoints', 0)
+        && request.resource.data.fanPointAwardKeys is list;
+      allow delete: if signedInAs(uid);
+      allow list: if false;
+    }
+
+    match /usernames/{username} {
+      allow read, write: if false;
+    }
+
+    match /ascenderIds/{ascenderId} {
+      allow read, write: if false;
+    }
+
+    match /supportEvents/{eventId} {
+      allow create: if isFan()
+        && request.resource.data.keys().hasOnly([
+          'eventId', 'fanId', 'fanName', 'playerId', 'playerName', 'points', 'createdAt'
+        ])
+        && request.resource.data.eventId == eventId
+        && eventId.matches('^[0-9a-fA-F-]{36}$')
+        && request.resource.data.fanId == request.auth.uid
+        && request.resource.data.fanName is string
+        && request.resource.data.fanName
+          == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get(
+            'username',
+            get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('fullName', 'Ascendite')
+          )
+        && request.resource.data.playerId is string
+        && request.resource.data.playerName is string
+        && request.resource.data.points == 10
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/playerDirectory/$(request.resource.data.playerId)).data.lastBoostEventId == eventId
+        && getAfter(/databases/$(database)/documents/playerDirectory/$(request.resource.data.playerId)).data.meritScore
+          == get(/databases/$(database)/documents/playerDirectory/$(request.resource.data.playerId)).data.get('meritScore', 0) + 10;
+      allow read: if request.auth != null
+        && (
+          resource.data.fanId == request.auth.uid
+          || resource.data.playerId == request.auth.uid
+        );
+      allow update, delete: if false;
+    }
+
+    match /players/{playerId} {
+      allow read, create, update, delete: if signedInAs(playerId);
+    }
+
+    match /playerDirectory/{playerId} {
+      allow read: if request.auth != null;
+      allow create: if isPlayer(playerId)
+        && request.resource.data.keys().hasOnly([
+          'playerId', 'displayName', 'position', 'node', 'team', 'archetype', 'status'
+        ])
+        && request.resource.data.playerId == playerId;
+      allow update: if isPlayer(playerId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'position', 'node', 'team', 'archetype', 'status'
+        ])
+        && request.resource.data.playerId == playerId;
+      allow update: if isFan()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['meritScore', 'lastBoostEventId'])
+        && request.resource.data.meritScore == resource.data.get('meritScore', 0) + 10
+        && request.resource.data.lastBoostEventId is string
+        && !exists(/databases/$(database)/documents/supportEvents/$(request.resource.data.lastBoostEventId))
+        && getAfter(/databases/$(database)/documents/supportEvents/$(request.resource.data.lastBoostEventId)).data.eventId
+          == request.resource.data.lastBoostEventId
+        && getAfter(/databases/$(database)/documents/supportEvents/$(request.resource.data.lastBoostEventId)).data.fanId
+          == request.auth.uid
+        && getAfter(/databases/$(database)/documents/supportEvents/$(request.resource.data.lastBoostEventId)).data.playerId
+          == playerId
+        && getAfter(/databases/$(database)/documents/supportEvents/$(request.resource.data.lastBoostEventId)).data.points == 10;
+    }
+
+    match /centuraQueues/{runId}/members/{playerId} {
+      allow read: if request.auth != null;
+      allow create, update: if signedInAs(playerId)
+        && runId in ['request-1v1', 'request-2v2', 'request-3v3', 'request-5v5']
+        && request.resource.data.keys().hasOnly(['playerId', 'joinedAt'])
+        && request.resource.data.playerId == playerId
+        && request.resource.data.joinedAt == request.time;
+      allow delete: if signedInAs(playerId);
+    }
+
+    match /communityPosts/{postId} {
+      allow read: if request.auth != null;
+      // Creation is server-only: the postCommunityMessage Cloud Function
+      // sanitizes input, enforces the rate limit / duplicate-burst cooldown,
+      // and writes via the Admin SDK (which is exempt from these rules).
+      // A direct client SDK create() is therefore always denied here, closing
+      // off the un-rate-limited path that used to exist.
+      allow create: if false;
+      allow update: if request.auth != null
+        && resource.data.authorId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'body'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 1500;
+      allow delete: if request.auth != null && resource.data.authorId == request.auth.uid;
+    }
+
+    match /communityComments/{commentId} {
+      allow read: if request.auth != null;
+      // Same reasoning as communityPosts above: server-only creation path.
+      allow create: if false;
+      allow update: if request.auth != null
+        && resource.data.authorId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['body'])
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 500;
+      allow delete: if request.auth != null && resource.data.authorId == request.auth.uid;
+    }
+
+    // Internal bookkeeping written only by Cloud Functions (Admin SDK, which
+    // bypasses these rules). Never exposed to client reads or writes.
+    match /_rateLimits/{bucketId} { allow read, write: if false; }
+    match /deviceRegistry/{deviceId} { allow read, write: if false; }
+    match /botSignals/{signalId} { allow read, write: if false; }
+
+    match /challenges/{challengeId} {
+      // Created only via the submitChallenge Cloud Function (rate-limited,
+      // requires authenticated participants. Participants may read/withdraw their own.
+      allow read: if request.auth != null
+        && (resource.data.challengerId == request.auth.uid || resource.data.opponentId == request.auth.uid);
+      allow create: if false;
+      allow update: if request.auth != null
+        && (resource.data.challengerId == request.auth.uid || resource.data.opponentId == request.auth.uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if false;
+    }
+  }
+}

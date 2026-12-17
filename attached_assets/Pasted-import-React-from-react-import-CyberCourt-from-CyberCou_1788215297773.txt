@@ -1,0 +1,92 @@
+import React from 'react';
+import CyberCourt from './CyberCourt'; // Import the 3D scene from step above
+
+export default function HomePage() {
+  return (
+    <div className="w-full min-h-screen bg-[#030712] text-white font-sans flex flex-col items-center justify-start p-4 sm:p-6 selection:bg-cyan-500 selection:text-black">
+      
+      {/* Front Page Container */}
+      <main className="w-full max-w-5xl flex flex-col gap-6 mt-2">
+        
+        {/* 1. Hero Text Header */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-slate-800/80 pb-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+              <span className="text-[10px] font-mono tracking-widest text-cyan-400 font-bold uppercase">
+                COCONUT CREEK DATA HUB // LIVE NODE
+              </span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-none uppercase">
+              Excel Your <span className="text-white">Game.</span>
+            </h1>
+            <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-cyan-400 uppercase drop-shadow-[0_0_20px_rgba(34,211,238,0.4)]">
+              Elevate Your Future.
+            </h2>
+          </div>
+
+          <p className="text-xs font-mono text-gray-400 max-w-xs leading-relaxed">
+            The UBA Ascend Network tracks live open runs, verified player merit scores, and real-time court telemetry.
+          </p>
+        </div>
+
+        {/* 2. Interactive 3D Cyber Court (Hero Display) */}
+        <div className="relative w-full aspect-video sm:aspect-[16/9] rounded-2xl overflow-hidden border border-cyan-500/40 bg-slate-950 shadow-[0_0_35px_rgba(6,182,212,0.25)] group">
+          
+          {/* Live WebGL 3D Canvas */}
+          <CyberCourt />
+
+          {/* HUD Badge Overlay - Top Left */}
+          <div className="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-cyan-500/40 flex items-center gap-2 pointer-events-none">
+            <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
+            <span className="text-xs font-mono font-bold text-cyan-300 tracking-wider uppercase">
+              ASCEND ENGINE // INTERACTIVE 3D
+            </span>
+          </div>
+
+          {/* HUD Badge Overlay - Top Right */}
+          <div className="absolute top-4 right-4 bg-slate-950/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-800 text-[10px] font-mono text-cyan-400 hidden sm:block pointer-events-none">
+            LATENCY: 12MS // P-T-P ACTIVE
+          </div>
+
+          {/* Bottom Interactive Drag Cue */}
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-slate-950/90 border border-slate-700 px-4 py-1.5 rounded-full text-[10px] font-mono text-cyan-400 font-bold tracking-widest pointer-events-none group-hover:border-cyan-400 transition shadow-xl">
+            ↺ DRAG ORBIT TO ROTATE 360°
+          </div>
+        </div>
+
+        {/* 3. Primary Call-to-Action Buttons */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button className="w-full py-4 bg-cyan-400 hover:bg-cyan-300 text-black font-black rounded-xl shadow-[0_0_20px_rgba(34,211,238,0.4)] flex items-center justify-center gap-2 uppercase tracking-wider text-xs transition active:scale-95 cursor-pointer">
+            <span>→</span> START ATHLETE REGISTRATION
+          </button>
+          <button className="w-full py-4 bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/40 text-cyan-400 font-black rounded-xl flex items-center justify-center gap-2 uppercase tracking-wider text-xs transition active:scale-95 cursor-pointer">
+            <span>⚡</span> CHECK INTO ACTIVE RUN
+          </button>
+        </div>
+
+        {/* 4. Live Session Stat Counters */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-1">
+            <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase">ACTIVE GYM SESSION</span>
+            <h3 className="text-xl font-bold">Lakeside Court 1</h3>
+            <p className="text-xs text-gray-400">5v5 Open Run in progress. Live merit point multipliers active.</p>
+          </div>
+
+          <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-1">
+            <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase">ASCENDICAST RELAY</span>
+            <h3 className="text-xl font-bold">Stream Pipeline</h3>
+            <p className="text-xs text-gray-400">HD broadcast node online with real-time HUD scoreboard overlay.</p>
+          </div>
+
+          <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-1">
+            <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase">ASCENDILAB TELEMETRY</span>
+            <h3 className="text-xl font-bold">98.4 Precision</h3>
+            <p className="text-xs text-gray-400">Drill accuracy, vertical tracking, and performance logs syncing live.</p>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  );
+}

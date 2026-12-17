@@ -1,0 +1,128 @@
+import React, { useRef } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { OrbitControls } from '@react-three/drei';
+import * as THREE from 'three';
+
+// 3D Basketball Player & Court Scene
+function NeonScene() {
+  const playerGroupRef = useRef<THREE.Group>(null);
+
+  // Gentle idle rotation or floating effect
+  useFrame((state) => {
+    if (playerGroupRef.current) {
+      playerGroupRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.3) * 0.15;
+    }
+  });
+
+  return (
+    <>
+      {/* Ambient & Neon Vector Lighting */}
+      <ambientLight intensity={0.5} />
+      <pointLight position={[0, 5, 2]} intensity={2} color="#00ffff" />
+      <pointLight position={[-5, 2, -2]} intensity={1.5} color="#ff00ff" />
+
+      {/* Grid Court Floor */}
+      <gridHelper args={[20, 20, '#00ffff', '#112233']} position={[0, -2, 0]} />
+
+      {/* 3D Player Model Wireframe Placeholder Group */}
+      <group ref={playerGroupRef} position={[0, -0.5, 0]}>
+        {/* Torso */}
+        <mesh position={[0, 0.8, 0]}>
+          <boxGeometry args={[1.2, 1.5, 0.6]} />
+          <meshStandardMaterial color="#00ffff" wireframe emissive="#00ffff" emissiveIntensity={0.8} />
+        </mesh>
+
+        {/* Head */}
+        <mesh position={[0, 1.8, 0]}>
+          <icosahedronGeometry args={[0.4, 1]} />
+          <meshStandardMaterial color="#00ffff" wireframe emissive="#00ffff" emissiveIntensity={0.8} />
+        </mesh>
+
+        {/* Basketball */}
+        <mesh position={[0.8, 0, 0.5]}>
+          <sphereGeometry args={[0.3, 16, 16]} />
+          <meshStandardMaterial color="#ff7700" wireframe emissive="#ff5500" emissiveIntensity={0.9} />
+        </mesh>
+
+        {/* Left Arm */}
+        <mesh position={[-0.9, 0.8, 0]} rotation={[0, 0, -0.3]}>
+          <cylinderGeometry args={[0.15, 0.15, 1.2]} />
+          <meshStandardMaterial color="#ff00ff" wireframe emissive="#ff00ff" emissiveIntensity={0.8} />
+        </mesh>
+
+        {/* Right Arm (Dribbling) */}
+        <mesh position={[0.7, 0.3, 0.4]} rotation={[0.5, 0, 0.3]}>
+          <cylinderGeometry args={[0.15, 0.15, 1.2]} />
+          <meshStandardMaterial color="#ff00ff" wireframe emissive="#ff00ff" emissiveIntensity={0.8} />
+        </mesh>
+
+        {/* Legs */}
+        <mesh position={[-0.35, -0.6, 0]}>
+          <cylinderGeometry args={[0.2, 0.18, 1.5]} />
+          <meshStandardMaterial color="#00ffff" wireframe emissive="#00ffff" emissiveIntensity={0.8} />
+        </mesh>
+        <mesh position={[0.35, -0.6, 0]}>
+          <cylinderGeometry args={[0.2, 0.18, 1.5]} />
+          <meshStandardMaterial color="#00ffff" wireframe emissive="#00ffff" emissiveIntensity={0.8} />
+        </mesh>
+      </group>
+
+      {/* Orbit Controls for 360 Rotation */}
+      <OrbitControls 
+        enableZoom={false} 
+        enablePan={false} 
+        maxPolarAngle={Math.PI / 2 + 0.1} 
+        minPolarAngle={Math.PI / 4} 
+      />
+    </>
+  );
+}
+
+// Main Component with UI Overlays
+export default function WireframePlayer() {
+  return (
+    <div className="relative w-full h-screen bg-black overflow-hidden font-sans">
+      {/* Top HUD Header */}
+      <div className="absolute top-6 left-6 right-6 flex justify-between items-center z-10 text-cyan-400 tracking-widest text-xs uppercase font-mono">
+        <div className="border border-cyan-500/40 px-3 py-1 bg-black/50 backdrop-blur-md">
+          Ascend Engine // Interactive 3D
+        </div>
+        <div className="border border-cyan-500/40 px-3 py-1 bg-black/50 backdrop-blur-md">
+          Latency: 12ms // P-T-P Active
+        </div>
+      </div>
+
+      {/* Center Branding */}
+      <div className="absolute top-16 left-1/2 transform -translate-x-1/2 text-center z-10 pointer-events-none">
+        <h1 className="text-5xl font-black tracking-widest text-white drop-shadow-[0_0_20px_rgba(0,255,255,0.7)]">
+          ASCEND
+        </h1>
+        <p className="text-cyan-400 text-xs tracking-[0.3em] mt-1 uppercase font-mono">
+          Next Gen of B-Ball
+        </p>
+      </div>
+
+      {/* 3D Canvas Viewport */}
+      <div className="w-full h-full">
+        <Canvas camera={{ position: [0, 1.5, 5], fov: 60 }}>
+          <NeonScene />
+        </Canvas>
+      </div>
+
+      {/* Bottom Action Bar & Navigation */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-3 z-10">
+        <div className="flex gap-4">
+          <button className="px-8 py-3 rounded-full bg-gradient-to-r from-cyan-600 to-cyan-500 text-white font-bold tracking-wider uppercase text-sm shadow-[0_0_20px_rgba(0,255,255,0.4)] hover:brightness-110 transition-all border border-cyan-300/50">
+            Start Ur Own Career
+          </button>
+          <button className="px-8 py-3 rounded-full bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white font-bold tracking-wider uppercase text-sm shadow-[0_0_20px_rgba(217,70,239,0.4)] hover:brightness-110 transition-all border border-fuchsia-300/50">
+            Become a Fan
+          </button>
+        </div>
+        <div className="text-cyan-400/70 text-[10px] tracking-widest uppercase font-mono bg-black/60 px-4 py-1 rounded border border-cyan-500/20">
+          [ Drag Object to Rotate 360° ]
+        </div>
+      </div>
+    </div>
+  );
+}

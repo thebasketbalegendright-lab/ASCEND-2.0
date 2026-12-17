@@ -1,0 +1,204 @@
+
+.ascend-onboarding {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #05080e;
+  color: white;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.ascend-panel {
+  width: 100%;
+  max-width: 520px;
+  padding: 36px;
+  border: 1px solid rgba(0, 153, 255, 0.35);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #111c2c, #080d16);
+  box-shadow: 0 0 45px rgba(0, 140, 255, 0.12);
+}
+
+.ascend-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #18a5ff;
+  letter-spacing: 5px;
+  margin-bottom: 35px;
+}
+
+.ascend-brand h1 {
+  font-size: 25px;
+  margin: 0;
+}
+
+.ascend-arrow {
+  font-size: 30px;
+}
+
+.ascend-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.ascend-progress div {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #45556b;
+  border-radius: 50%;
+  color: #9aabc0;
+}
+
+.ascend-progress .active,
+.ascend-progress .complete {
+  background: #078bfa;
+  border-color: #078bfa;
+  color: white;
+}
+
+.ascend-progress span {
+  width: 55px;
+  height: 2px;
+  background: #34445a;
+}
+
+.eyebrow {
+  color: #21a5ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.ascend-panel h2 {
+  font-size: 29px;
+  margin: 12px 0;
+}
+
+.subtitle {
+  color: #9baec4;
+  margin-bottom: 28px;
+}
+
+.ascend-panel label {
+  display: block;
+  margin: 20px 0 9px;
+  font-size: 13px;
+  color: #d8e7f7;
+}
+
+.ascend-panel input,
+.ascend-panel select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  color: white;
+  background: #101d2d;
+  border: 1px solid #31455f;
+  border-radius: 10px;
+  outline: none;
+}
+
+.ascend-panel input:focus,
+.ascend-panel select:focus {
+  border-color: #159eff;
+}
+
+.ascend-panel select option {
+  background: #101d2d;
+}
+
+.ascend-panel form > button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px;
+  background: #078bfa;
+  color: white;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ascend-panel form > button:hover {
+  background: #27a5ff;
+}
+
+.ascend-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.position-grid {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.ascend-panel .choice {
+  padding: 13px 8px;
+  border-radius: 9px;
+  border: 1px solid #31455f;
+  background: #101d2d;
+  color: #dcecff;
+  cursor: pointer;
+}
+
+.ascend-panel .choice.selected {
+  background: rgba(0, 145, 255, 0.2);
+  border: 1px solid #159eff;
+  color: #53baff;
+  box-shadow: 0 0 12px rgba(0, 145, 255, 0.15);
+}
+
+.ascend-panel .secondary-button {
+  background: transparent;
+  color: #8abfff;
+  border: 1px solid #31455f;
+}
+
+.error-message {
+  color: #ff7777;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.success-message {
+  color: #54d99b;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.ascend-footer {
+  text-align: center;
+  margin: 35px 0 0;
+  color: #62758b;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+  .ascend-panel {
+    padding: 24px 18px;
+  }
+
+  .ascend-panel h2 {
+    font-size: 25px;
+  }
+
+  .position-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

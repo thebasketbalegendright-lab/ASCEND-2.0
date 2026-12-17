@@ -1,0 +1,16 @@
+{
+	"motd": {
+		"cloudBuildErrorAfter": 1594252800000,
+		"cloudBuildWarnAfter": 1590019200000,
+		"defaultNode10After": 1594252800000,
+		"minVersion": "3.0.5",
+		"node8DeploysDisabledAfter": 1613390400000,
+		"node8RuntimeDisabledAfter": 1615809600000,
+		"node8WarnAfter": 1600128000000,
+		"fetched": 1790271221593
+	},
+	"tempLoginState": {
+		"sessionId": "c4d1f8bf-b9b5-493f-a611-a7b31efc11ed",
+		"codeVerifier": "e75960f73ff8975e08d147508b02c32321a8dfda2552bbe59b88879d438bc6d7"
+	}
+}

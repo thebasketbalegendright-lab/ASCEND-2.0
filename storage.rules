@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validSlot(clipId) {
+      return clipId in ['slot-1', 'slot-2', 'slot-3'];
+    }
+
+    function slot(uid, clipId) {
+      let clipPath = /databases/(default)/documents/users/$(uid)/highlightClips/$(clipId);
+      return firestore.get(clipPath);
+    }
+
+    function ownsUploadLease(uid, clipId) {
+      return slot(uid, clipId).data.ownerId == uid
+        && slot(uid, clipId).data.status == 'uploading'
+        && request.resource.metadata.uploadId == slot(uid, clipId).data.uploadId;
+    }
+
+    match /highlightClips/{uid}/{clipId}/clip {
+      allow read: if signedInAs(uid) && validSlot(clipId);
+      allow delete: if signedInAs(uid)
+        && validSlot(clipId)
+        && resource.metadata.uploadId == slot(uid, clipId).data.uploadId;
+      allow create, update: if signedInAs(uid)
+        && validSlot(clipId)
+        && ownsUploadLease(uid, clipId)
+        && request.resource.size > 0
+        && request.resource.size <= 100 * 1024 * 1024
+        && request.resource.contentType in ['video/mp4', 'video/webm', 'video/quicktime'];
+    }
+
+    // Read-only cutover compatibility for filename-based legacy objects.
+    // New writes remain limited to the canonical slot match above.
+    match /highlightClips/{uid}/{fileName} {
+      allow read: if signedInAs(uid);
+    }
+  }
+}

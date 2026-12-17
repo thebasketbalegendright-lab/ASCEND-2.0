@@ -1,0 +1,33 @@
+* Centura Ecosystem: Live Merit Score Synchronization
+ * Path: server/src/logic/centura/meritLogic.js
+ */
+
+const db = require('../../config/db');
+
+async function updatePlayerMeritInDatabase(playerId, calculatedScore) {
+  const sqlQuery = `
+    UPDATE uba_players 
+    SET merit_score = $1 
+    WHERE player_id = $2
+    RETURNING username, merit_score;
+  `;
+  
+  try {
+    const result = await db.query(sqlQuery, [calculatedScore, playerId]);
+    
+    if (result.rows.length === 0) {
+      console.warn(`⚠️ Centura Sync: Player with ID ${playerId} not found.`);
+      return null;
+    }
+
+    console.log(`📡 Centura Merit Sync: ${result.rows[0].username} updated to ${result.rows[0].merit_score}`);
+    return result.rows[0];
+  } catch (error) {
+    console.error('❌ Centura Failed to sync merit score to database:', error);
+    throw error;
+  }
+}
+
+module.exports = {
+  updatePlayerMeritInDatabase
+};

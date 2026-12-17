@@ -1,0 +1,93 @@
+import React, { useState } from 'react';
+
+// --- AUTHENTICATION & LOGIN COMPONENT ---
+const AscensionLogin = ({ onUserAuthenticated }) => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSignIn = (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+    
+    // SOVEREIGN LOGIC: Manual validation for the first 50 Pilot Athletes
+    setTimeout(() => {
+      if (email.includes("@") && password.length >= 6) {
+        onUserAuthenticated({ email, status: "ASCENSION_READY" });
+      } else {
+        alert("Integrity Check Failed: Check credentials.");
+      }
+      setIsLoading(false);
+    }, 1500);
+  };
+
+  return (
+    <div style={styles.loginContainer}>
+      <h2 style={styles.title}>ASCENSION PLAYGROUND</h2>
+      <p style={styles.subtitle}>Sign in to verify your Merit Score</p>
+      
+      <form onSubmit={handleSignIn} style={styles.form}>
+        <input 
+          type="email" 
+          placeholder="ATHLETE EMAIL" 
+          style={styles.input} 
+          required 
+          onChange={(e) => setEmail(e.target.value)} 
+        />
+        <input 
+          type="password" 
+          placeholder="SECURE PIN" 
+          style={styles.input} 
+          required 
+          onChange={(e) => setPassword(e.target.value)} 
+        />
+        <button type="submit" style={styles.button} disabled={isLoading}>
+          {isLoading ? "VERIFYING..." : "ENTER PLAYGROUND"}
+        </button>
+      </form>
+    </div>
+  );
+};
+
+// --- MAIN UBA APP WRAPPER ---
+const UBA_Final = () => {
+  const [user, setUser] = useState(null);
+  const [isUnlocked, setIsUnlocked] = useState(false);
+
+  // STEP 1: Unlock the Gate (The Secret Code)
+  if (!isUnlocked) {
+    return <UBAGate onUnlock={() => setIsUnlocked(true)} />;
+  }
+
+  // STEP 2: Sign in to the Playground
+  if (!user) {
+    return <AscensionLogin onUserAuthenticated={(userData) => setUser(userData)} />;
+  }
+
+  // STEP 3: The Active Dashboard
+  return (
+    <div style={styles.dashboard}>
+      <h1 style={styles.logo}>UBA</h1>
+      <p>Welcome, Athlete: {user.email}</p>
+      <div style={styles.statBox}>
+        <h3>PILOT 1 STATUS: ACTIVE</h3>
+        <p>Your Merit: 0 | Integrity: 100%</p>
+      </div>
+      {/* Node 1 / Centura Dome logic goes here */}
+    </div>
+  );
+};
+
+const styles = {
+  loginContainer: { height: '100vh', backgroundColor: '#000', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', color: '#FFD700' },
+  title: { fontSize: '2rem', fontWeight: 'bold', marginBottom: '5px' },
+  subtitle: { color: '#666', marginBottom: '30px', textTransform: 'uppercase', fontSize: '0.8rem' },
+  form: { display: 'flex', flexDirection: 'column', width: '300px' },
+  input: { backgroundColor: '#111', border: '1px solid #333', color: 'white', padding: '15px', marginBottom: '15px', borderRadius: '4px' },
+  button: { backgroundColor: '#FFD700', color: 'black', padding: '15px', fontWeight: 'bold', border: 'none', cursor: 'pointer' },
+  dashboard: { padding: '40px', backgroundColor: '#000', color: '#fff', minHeight: '100vh' },
+  logo: { color: '#FFD700', fontSize: '3rem', fontWeight: '900' },
+  statBox: { marginTop: '20px', padding: '20px', border: '1px solid #333', borderRadius: '8px' }
+};
+
+export default UBA_Final;

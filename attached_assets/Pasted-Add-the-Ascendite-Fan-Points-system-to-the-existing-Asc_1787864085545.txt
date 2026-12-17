@@ -1,0 +1,61 @@
+Add the Ascendite Fan Points system to the existing Ascend Network MVP.
+
+IMPORTANT:
+- Do NOT rebuild the app.
+- Do NOT remove or break existing features.
+- Reuse the existing Firebase setup, authentication, user accounts, and Ascendite/fan-side architecture.
+- Keep the current design and branding.
+
+1. ASCENDITE POINTS
+- Add a points balance to each Ascendite/fan account.
+- Store the points securely in Firebase.
+- Make sure each fan's points are tied to their authenticated account.
+- Points must persist after logout/login and page refresh.
+- Prevent duplicate or accidental point awards from repeated actions.
+
+2. ASCENDILAB
+- Connect the Ascendite points balance to the existing Ascendilab.
+- Display the fan's current points prominently.
+- Show basic progress toward the next fan level/achievement if the existing Ascendilab supports levels.
+- Make the points update dynamically when a fan earns points.
+
+3. EARNING POINTS
+Use the existing fan-side actions where appropriate to award points, such as:
+- Completing a check-in
+- Participating in supported Ascend Network activities
+- Other existing fan actions that are already implemented
+
+Do NOT invent complicated new activities unless necessary for the existing system.
+
+4. FIREBASE
+- Inspect the existing Firebase data structure before creating anything.
+- Reuse existing user/fan documents where possible.
+- If a new field or collection is required, integrate it cleanly with the existing schema.
+- Make sure points are associated with the correct authenticated fan.
+- Do not create duplicate user databases.
+
+5. FAN EXPERIENCE
+Test this complete flow:
+
+Fan logs in
+→ Opens Ascendite
+→ Opens Ascendilab
+→ Sees current points
+→ Performs an eligible activity/check-in
+→ Points update
+→ Returns to Ascendilab
+→ Updated balance/progress is displayed
+→ Refreshes page
+→ Points remain correct.
+
+6. UI
+- Make the points system feel native to the existing Ascend Network design.
+- Do not redesign the entire Ascendilab.
+- Keep it clean and easy to understand on mobile.
+
+7. FINAL CHECK
+Fix any TypeScript, React, Firebase, routing, or state-management errors caused by this implementation.
+
+Do not touch unrelated features.
+
+The goal is a simple, functional Ascendite fan-points system connected directly to Ascendilab and Firebase, ready for MVP launch.

@@ -1,0 +1,154 @@
+from flask import Flask, request, jsonify
+import sqlite3
+from datetime import datetime
+
+app = Flask(__name__)
+DB_FILE = 'uba_data.db'
+
+# ==========================================
+# 1. DATABASE INITIALIZATION (LAUNCH SETUP)
+# ==========================================
+def init_db():
+    conn = sqlite3.connect(DB_FILE)
+    cursor = conn.cursor()
+    
+    # Player profiles & lifetime leaderboards
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS players (
+            player_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            points INTEGER DEFAULT 0,
+            merit_score REAL DEFAULT 50.0,
+            total_boosts INTEGER DEFAULT 0
+        )
+    ''')
+    
+    # Active neighborhood park runs
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS run_sessions (
+            session_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            court_name TEXT NOT NULL,
+            timestamp TEXT NOT NULL
+        )
+    ''')
+    
+    # In-game stats per run
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS run_stats (
+            stat_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            session_id INTEGER NOT NULL,
+            player_id INTEGER NOT NULL,
+            points_scored INTEGER DEFAULT 0,
+            assists INTEGER DEFAULT 0,
+            merit_delta REAL DEFAULT 0.0,
+            FOREIGN KEY(session_id) REFERENCES run_sessions(session_id),
+            FOREIGN KEY(player_id) REFERENCES players(player_id)
+        )
+    ''')
+    conn.commit()
+    conn.close()
+    print("🚀 UBA Engine Initialized. Local data file is secure.")
+
+init_db()
+
+# ==========================================
+# 2. SEARCH & FAN BOOST API ROUTES
+# ==========================================
+
+@app.route('/api/players/search', methods=['GET'])
+def search_players():
+    search_query = request.args.get('q', '').strip()
+    if not search_query:
+        return jsonify({"players": []}), 200
+
+    conn = sqlite3.connect(DB_FILE)
+    cursor = conn.cursor()
+    cursor.execute('''
+        SELECT player_id, name, points, merit_score, total_boosts 
+        FROM players 
+        WHERE name LIKE ? 
+        ORDER BY merit_score DESC 
+        LIMIT 10
+    ''', (f'%{search_query}%',))
+    
+    results = [
+        {"player_id": r[0], "name": r[1], "points": r[2], "merit_score": r[3], "total_boosts": r[4]} 
+        for r in cursor.fetchall()
+    ]
+    conn.close()
+    return jsonify({"players": results}), 200
+
+@app.route('/api/players/boost', methods=['POST'])
+def boost_player():
+    data = request.get_json() or {}
+    player_id = data.get('player_id')
+    if not player_id:
+        return jsonify({"status": "error", "message": "Missing player ID"}), 400
+
+    conn = sqlite3.connect(DB_FILE)
+    cursor = conn.cursor()
+    cursor.execute('UPDATE players SET total_boosts = total_boosts + 1 WHERE player_id = ?', (player_id,))
+    conn.commit()
+    
+    cursor.execute('SELECT total_boosts FROM players WHERE player_id = ?', (player_id,))
+    new_total = cursor.fetchone()[0]
+    conn.close()
+    return jsonify({"status": "success", "new_total_boosts": new_total}), 200
+
+# ==========================================
+# 3. RUN REGISTRATION & STAT ENTRY API ROUTES
+# ==========================================
+
+@app.route('/api/runs/register', methods=['POST'])
+def register_run():
+    data = request.get_json() or {}
+    court_name = data.get('court_name')
+    if not court_name:
+        return jsonify({"status": "error", "message": "Missing court name"}), 400
+
+    current_time = datetime.now().strftime('%I:%M %p')
+    conn = sqlite3.connect(DB_FILE)
+    cursor = conn.cursor()
+    cursor.execute('INSERT INTO run_sessions (court_name, timestamp) VALUES (?, ?)', (court_name, current_time))
+    session_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    return jsonify({"status": "success", "session_id": session_id}), 200
+
+@app.route('/api/runs/enter-stats', methods=['POST'])
+def enter_stats():
+    data = request.get_json() or {}
+    session_id = data.get('session_id')
+    player_id = data.get('player_id')
+    points = int(data.get('points', 0))
+    assists = int(data.get('assists', 0))
+
+    if not session_id or not player_id:
+        return jsonify({"status": "error", "message": "Missing session_id or player_id"}), 400
+
+    # Formula: +0.5 per point, +0.3 per assist
+    calculated_merit_delta = round((points * 0.5) + (assists * 0.3), 2)
+
+    conn = sqlite3.connect(DB_FILE)
+    cursor = conn.cursor()
+    
+    # Save the box score row
+    cursor.execute('''
+        INSERT INTO run_stats (session_id, player_id, points_scored, assists, merit_delta)
+        VALUES (?, ?, ?, ?, ?)
+    ''', (session_id, player_id, points, assists, calculated_merit_delta))
+    
+    # Instantly scale the player's profile stats
+    cursor.execute('''
+        UPDATE players 
+        SET points = points + ?, merit_score = merit_score + ? 
+        WHERE player_id = ?
+    ''', (points, calculated_merit_delta, player_id))
+    
+    conn.commit()
+    conn.close()
+    return jsonify({"status": "success", "merit_delta": calculated_merit_delta}), 200
+
+if __name__ == '__main__':
+    # Runs web server on port 8080 (Replit default)
+    app.run(host='0.0.0.0', port=8080)
