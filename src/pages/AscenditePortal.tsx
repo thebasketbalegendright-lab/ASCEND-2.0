@@ -9,7 +9,6 @@ import { trackEvent } from "../lib/analytics";
 import { ARENAS } from "../lib/checkins";
 import { awardFanPoints, checkInAwardKey, recordFanObjectiveProgress } from "../lib/fanPoints";
 import PlayerCommunityHub from "../components/features/PlayerCommunityHub";
-import { FanCommunityFeed } from "../components/features/FanCommunityFeed";
 import { FanProfileObjectives } from "../components/features/FanProfileObjectives";
 import FanSupportDashboard from "../components/features/FanSupportDashboard";
 import { sendStreamEmoteToPlayer } from "../lib/supabase/network";
@@ -419,7 +418,12 @@ export default function AscenditePortal() {
         </nav>
 
         <main className="mt-4">
-        {activeTab === "community" && <FanCommunityFeed />}
+        {activeTab === "community" && (
+          <PlayerCommunityHub
+            supportUpdates={supportUpdates}
+            onOpenSupport={() => setActiveTab("rankings")}
+          />
+        )}
 
         {activeTab === "dashboard" && (
           <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
